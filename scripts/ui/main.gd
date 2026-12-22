@@ -1,7 +1,8 @@
 extends Control
 ## The whole prototype UI, built in code so it is easy to read and edit
 ## without the Godot editor. One screen at a time: title, leader pick, map,
-## battle, reward, rest, recruit, and the end of the run.
+## battle, reward, rest, recruit, shop, arena event, the break between acts,
+## and the end of the run.
 ##
 ## Art: every champion and card shows a coloured placeholder box marked
 ## "PLACEHOLDER ART". Drop an image at res://art/cards/<id>.png (and record its
@@ -229,7 +230,7 @@ func show_title() -> void:
 	var sub := _label("A Roguelike Card Game", 26)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(sub)
-	var note := _label("Prototype: Act 1 only, placeholder art, working names.", 14, Color(0.7, 0.7, 0.7))
+	var note := _label("Prototype: Acts 1 and 2, placeholder art, working names.", 14, Color(0.7, 0.7, 0.7))
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(note)
 	var buttons := VBoxContainer.new()
@@ -274,7 +275,7 @@ func show_map() -> void:
 	var title := _label("Act %d  ·  choose your next stop" % run.act, 26, ACTIVE_COLOR)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
-	head.add_child(_label("Deck: %d cards  ·  Fights won: %d  ·  Seed %d" % [run.deck_ids.size(), run.fights_won, run.seed_value], 14, Color(0.75, 0.75, 0.75)))
+	head.add_child(_label("Gold: %d  ·  Deck: %d cards  ·  Fights won: %d  ·  Seed %d" % [run.gold, run.deck_ids.size(), run.fights_won, run.seed_value], 14, Color(0.75, 0.75, 0.75)))
 	box.add_child(head)
 
 	var body := HBoxContainer.new()
@@ -321,6 +322,10 @@ func _on_node_chosen(node_id: int) -> void:
 			show_rest()
 		"recruit":
 			show_recruit()
+		"shop":
+			show_shop()
+		"event":
+			show_event()
 		_:
 			show_map()
 
@@ -338,8 +343,8 @@ func show_battle() -> void:
 	top.add_theme_constant_override("separation", 12)
 	var enemy_head := VBoxContainer.new()
 	enemy_head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var kind: String = run.current_kind()
-	enemy_head.add_child(_label({"fight": "Fight", "elite": "Elite fight", "boss": "Boss fight"}.get(kind, "Fight") + "  ·  Round %d" % b.round_num, 22, ACTIVE_COLOR))
+	var kind: String = run.battle_kind
+	enemy_head.add_child(_label("Act %d  ·  " % run.act + {"fight": "Fight", "elite": "Elite fight", "boss": "Boss fight", "exhibition": "Exhibition bout"}.get(kind, "Fight") + "  ·  Round %d" % b.round_num, 22, ACTIVE_COLOR))
 	if not b.arena.is_empty():
 		enemy_head.add_child(_para("Arena: %s. %s" % [b.arena.get("name", ""), b.arena.get("text", "")], 14, Color(1, 0.7, 0.4)))
 	if not b.is_over():
@@ -433,7 +438,7 @@ func _on_end_turn() -> void:
 
 
 func _after_battle() -> void:
-	var kind: String = run.current_kind()
+	var kind: String = run.battle_kind
 	if not run.finish_battle():
 		show_run_end()
 		return
@@ -447,6 +452,7 @@ func _after_battle() -> void:
 func show_card_reward(kind: String) -> void:
 	var box := _new_screen()
 	box.add_child(_label("Victory! Add a card to your deck", 30, ACTIVE_COLOR))
+	box.add_child(_para("+%d gold (you have %d)." % [run.last_gold_reward, run.gold], 16, Color(1, 0.85, 0.4)))
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 20)
@@ -464,6 +470,8 @@ func _take_card(card_id: String, kind: String) -> void:
 func _after_reward(kind: String) -> void:
 	if kind == "elite" and not run.prestige_options().is_empty():
 		show_prestige("The crowd roars. Train one champion: Prestige +1 (stats x1.1).", show_map)
+	elif run.act_cleared:
+		show_act_cleared()
 	else:
 		show_map()
 
@@ -537,16 +545,186 @@ func _replace_with(party_pos: int, champion_id: String) -> void:
 
 
 # ---------------------------------------------------------------------------
+# Shop
+# ---------------------------------------------------------------------------
+
+func show_shop() -> void:
+	var box := _new_screen()
+	var head := HBoxContainer.new()
+	var title := _label("The armourer's stall", 30, ACTIVE_COLOR)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	head.add_child(_label("Gold: %d" % run.gold, 24, Color(1, 0.85, 0.4)))
+	box.add_child(head)
+	box.add_child(_para("Buy cards for your deck, pay to remove one, or patch up the party. Each service once per visit.", 16))
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 14)
+	for slot in run.shop.get("cards", []).size():
+		var offer: Dictionary = run.shop["cards"][slot]
+		var why: String = run.why_cant_buy_card(slot)
+		var label := "Sold" if offer["sold"] else "Buy (%d gold)" % offer["price"]
+		row.add_child(_card_panel(offer["id"], label, _shop_buy.bind(slot), why == ""))
+	box.add_child(row)
+	var services := HBoxContainer.new()
+	services.alignment = BoxContainer.ALIGNMENT_CENTER
+	services.add_theme_constant_override("separation", 20)
+	var remove := _button("Remove a card (%d gold)" % run.remove_price(), _shop_pick_removal, 18)
+	remove.disabled = run.why_cant_buy_removal() != ""
+	services.add_child(remove)
+	var heal := _button("Patch up: heal everyone %d%% (%d gold)" % [int(RunState.SHOP_HEAL_SHARE * 100), RunState.SHOP_HEAL_PRICE], _shop_heal, 18)
+	heal.disabled = run.why_cant_buy_heal() != ""
+	services.add_child(heal)
+	box.add_child(services)
+	box.add_child(_party_row())
+	box.add_child(_centered(_button("Leave the shop", show_map, 20)))
+
+
+func _shop_buy(slot: int) -> void:
+	run.buy_card(slot)
+	show_shop()
+
+
+func _shop_heal() -> void:
+	run.buy_heal()
+	show_shop()
+
+
+func _shop_pick_removal() -> void:
+	show_card_picker("Remove a card for %d gold" % run.remove_price(), "Remove", _shop_remove, show_shop)
+
+
+func _shop_remove(card_id: String) -> void:
+	run.buy_removal(card_id)
+	show_shop()
+
+
+## Shows every distinct card in the deck with a button; calls on_pick(card_id).
+func show_card_picker(title: String, button_text: String, on_pick: Callable, on_cancel: Callable, cancel_text: String = "Cancel") -> void:
+	var box := _new_screen()
+	box.add_child(_label(title, 30, ACTIVE_COLOR))
+	var grid := GridContainer.new()
+	grid.columns = 7
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	var seen := {}
+	for card_id in run.deck_ids:
+		if seen.has(card_id):
+			continue
+		seen[card_id] = true
+		var count: int = run.deck_ids.count(card_id)
+		grid.add_child(_card_panel(card_id, button_text + (" (x%d)" % count if count > 1 else ""), on_pick.bind(card_id)))
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(grid)
+	box.add_child(scroll)
+	box.add_child(_centered(_button(cancel_text, on_cancel)))
+
+
+# ---------------------------------------------------------------------------
+# Arena events
+# ---------------------------------------------------------------------------
+
+func show_event() -> void:
+	var box := _new_screen()
+	var head := HBoxContainer.new()
+	var title := _label(run.event.get("name", "Something happens"), 30, ACTIVE_COLOR)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	head.add_child(_label("Gold: %d" % run.gold, 22, Color(1, 0.85, 0.4)))
+	box.add_child(head)
+	box.add_child(_art("event_" + str(run.event.get("id", "")), Color(0.35, 0.3, 0.45), Vector2(0, 90)))
+	box.add_child(_para(run.event.get("text", ""), 18))
+	var options := VBoxContainer.new()
+	options.add_theme_constant_override("separation", 8)
+	for i in run.event_options().size():
+		var option: Dictionary = run.event_options()[i]
+		var why: String = run.why_cant_choose(i)
+		var b := _button("%s: %s%s" % [option.get("label", ""), option.get("text", ""), ("  (" + why + ")") if why != "" else ""], _choose_event.bind(i), 18)
+		b.disabled = why != ""
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		options.add_child(b)
+	box.add_child(options)
+	box.add_child(_party_row())
+
+
+func _choose_event(index: int) -> void:
+	var result: Dictionary = run.choose_event_option(index)
+	if result["error"] != "":
+		show_event()
+		return
+	match result["next"]:
+		"fight":
+			_log_seen = 0
+			_log_lines.clear()
+			show_battle()
+		"remove_card":
+			show_card_picker("Remove a card from your deck", "Remove", _event_remove, show_map, "Keep every card")
+		"prestige":
+			_show_event_prestige(result["hurt_share"])
+		_:
+			show_event_result(result["lines"])
+
+
+func _event_remove(card_id: String) -> void:
+	run.event_remove_card(card_id)
+	show_event_result(["%s leaves your deck." % data.card(card_id).get("name", card_id)])
+
+
+func _show_event_prestige(hurt_share: float) -> void:
+	var box := _new_screen()
+	box.add_child(_label("Who trains?", 30, ACTIVE_COLOR))
+	box.add_child(_para("Prestige +1 (stats x1.1), then they lose %d%% of max HP." % int(round(hurt_share * 100)), 16))
+	box.add_child(_party_row("Train", func(i): _event_train(i, hurt_share), run.prestige_options()))
+
+
+func _event_train(party_pos: int, hurt_share: float) -> void:
+	run.event_prestige(party_pos, hurt_share)
+	show_event_result(["%s reaches Prestige %d." % [run.party[party_pos].display_name, run.party[party_pos].prestige]])
+
+
+func show_event_result(lines: Array) -> void:
+	var box := _new_screen()
+	box.add_child(_label("Done", 30, ACTIVE_COLOR))
+	box.add_child(_para("\n".join(PackedStringArray(lines)) if not lines.is_empty() else "You walk on.", 18))
+	box.add_child(_party_row())
+	box.add_child(_centered(_button("Back to the map", show_map, 20)))
+
+
+# ---------------------------------------------------------------------------
+# Between acts
+# ---------------------------------------------------------------------------
+
+func show_act_cleared() -> void:
+	var box := _new_screen()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	var title := _label("Act %d cleared!" % run.act, 44, ACTIVE_COLOR)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(title)
+	var text := _para("The crowd carries you out of the arena. Before Act %d, every champion heals %d%% of max HP. Act %d has tougher enemies, arena events and a shop. Gold: %d." % [
+		run.act + 1, int(RunState.ACT_HEAL_SHARE * 100), run.act + 1, run.gold], 18)
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(text)
+	box.add_child(_centered(_party_row()))
+	box.add_child(_centered(_button("Go on to Act %d" % (run.act + 1), _start_next_act, 24)))
+
+
+func _start_next_act() -> void:
+	run.start_next_act()
+	show_map()
+
+
+# ---------------------------------------------------------------------------
 # End of run
 # ---------------------------------------------------------------------------
 
 func show_run_end() -> void:
 	var box := _new_screen()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	var title := _label("Act 1 cleared! You win this prototype." if run.won else "Your run ends here.", 40, ACTIVE_COLOR if run.won else Color(1, 0.45, 0.45))
+	var title := _label("Act %d cleared! You win this prototype." % run.act if run.won else "Your run ends here, in Act %d." % run.act, 40, ACTIVE_COLOR if run.won else Color(1, 0.45, 0.45))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
-	var stats := _label("Fights won: %d  ·  Deck size: %d  ·  Seed %d" % [run.fights_won, run.deck_ids.size(), run.seed_value], 18)
+	var stats := _label("Acts cleared: %d  ·  Fights won: %d  ·  Deck size: %d  ·  Gold: %d  ·  Seed %d" % [run.acts_cleared, run.fights_won, run.deck_ids.size(), run.gold, run.seed_value], 18)
 	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(stats)
 	var buttons := VBoxContainer.new()

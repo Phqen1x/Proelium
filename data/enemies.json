@@ -1,28 +1,34 @@
 {
-  "_note": "Act 1 enemies and encounter tables. Same stat fields as champions.json. skill.category: 1 Heal, 2 Attack Boost, 3 Defense Boost, 4 Stun, 5 Poison (snowgap's skill categories and default values). pool_hp_multiplier shortens regular fights: snowgap's HP formula (100 + Health) was tuned for one-on-one duels, so roguelike fights scale enemy HP down by pool. Bosses also get the Legend Boss multipliers.",
+  "_note": "Enemies and encounter tables for each act. Same stat fields as champions.json. skill.category: 1 Heal, 2 Attack Boost, 3 Defense Boost, 4 Stun, 5 Poison (snowgap's skill categories and default values). acts.<n>.pool_hp_multiplier shortens regular fights: snowgap's HP formula (100 + Health) was tuned for one-on-one duels, so roguelike fights scale enemy HP down by pool. Bosses also get the Legend Boss multipliers. Act 2's 'exhibition' pool is the optional fight in the Exhibition Bout event.",
   "enemies": [
     {"id": "raider", "name": "Pit Raider", "rarity": 0, "attack": 45, "defense": 20, "health": 35, "speed": 3, "attack_type": 0},
-    {"id": "slinger", "name": "Slinger", "rarity": 0, "attack": 40, "defense": 15, "health": 30, "speed": 4, "attack_type": 2,
-     "skill": {"category": 5, "level": 1, "title": "Toxic Barb"}},
+    {"id": "slinger", "name": "Slinger", "rarity": 0, "attack": 40, "defense": 15, "health": 30, "speed": 4, "attack_type": 2, "skill": {"category": 5, "level": 1, "title": "Toxic Barb"}},
     {"id": "cutthroat", "name": "Cutthroat", "rarity": 0, "attack": 50, "defense": 20, "health": 30, "speed": 5, "attack_type": 1},
-    {"id": "thug", "name": "Thug", "rarity": 0, "attack": 40, "defense": 30, "health": 30, "speed": 2, "attack_type": 3,
-     "skill": {"category": 4, "level": 1, "title": "Concussive Blow"}},
-    {"id": "shieldbearer", "name": "Shieldbearer", "rarity": 1, "attack": 40, "defense": 70, "health": 40, "speed": 1, "attack_type": 0,
-     "skill": {"category": 3, "level": 1, "value": 10, "title": "Shield Wall"}},
-    {"id": "hexer", "name": "Hexer", "rarity": 1, "attack": 60, "defense": 30, "health": 60, "speed": 3, "attack_type": 2,
-     "skill": {"category": 1, "level": 1, "title": "Healing Light"}},
-    {"id": "pit_champion", "name": "Pit Champion", "rarity": 2, "attack": 100, "defense": 50, "health": 50, "speed": 3, "attack_type": 0,
-     "skill": {"category": 2, "level": 1, "value": 10, "title": "Power Strike"}},
-    {"id": "twin_blades", "name": "Twin Blades", "rarity": 2, "attack": 80, "defense": 40, "health": 80, "speed": 5, "attack_type": 1,
-     "skill": {"category": 5, "level": 2, "title": "Venom Edge"}},
-    {"id": "warlord", "name": "Arena Warlord", "rarity": 3, "attack": 100, "defense": 60, "health": 90, "speed": 3, "attack_type": 2, "weapon_property": 2,
-     "skill": {"category": 4, "level": 1, "title": "Crushing Net"}}
+    {"id": "thug", "name": "Thug", "rarity": 0, "attack": 40, "defense": 30, "health": 30, "speed": 2, "attack_type": 3, "skill": {"category": 4, "level": 1, "title": "Concussive Blow"}},
+    {"id": "shieldbearer", "name": "Shieldbearer", "rarity": 1, "attack": 40, "defense": 70, "health": 40, "speed": 1, "attack_type": 0, "skill": {"category": 3, "level": 1, "value": 10, "title": "Shield Wall"}},
+    {"id": "hexer", "name": "Hexer", "rarity": 1, "attack": 60, "defense": 30, "health": 60, "speed": 3, "attack_type": 2, "skill": {"category": 1, "level": 1, "title": "Healing Light"}},
+    {"id": "pit_champion", "name": "Pit Champion", "rarity": 2, "attack": 100, "defense": 50, "health": 50, "speed": 3, "attack_type": 0, "skill": {"category": 2, "level": 1, "value": 10, "title": "Power Strike"}},
+    {"id": "twin_blades", "name": "Twin Blades", "rarity": 2, "attack": 80, "defense": 40, "health": 80, "speed": 5, "attack_type": 1, "skill": {"category": 5, "level": 2, "title": "Venom Edge"}},
+    {"id": "warlord", "name": "Arena Warlord", "rarity": 3, "attack": 100, "defense": 60, "health": 90, "speed": 3, "attack_type": 2, "weapon_property": 2, "skill": {"category": 4, "level": 1, "title": "Crushing Net"}},
+    {"id": "ironclad", "name": "Ironclad", "rarity": 1, "attack": 50, "defense": 60, "health": 40, "speed": 2, "attack_type": 0, "skill": {"category": 3, "level": 1, "value": 10, "title": "Brace"}},
+    {"id": "pit_brute", "name": "Pit Brute", "rarity": 1, "attack": 70, "defense": 30, "health": 50, "speed": 2, "attack_type": 3, "skill": {"category": 4, "level": 1, "title": "Headbutt"}},
+    {"id": "hound_master", "name": "Hound Master", "rarity": 2, "attack": 90, "defense": 40, "health": 70, "speed": 4, "attack_type": 1, "skill": {"category": 5, "level": 2, "title": "Venom Bite"}},
+    {"id": "longbow", "name": "Longbow", "rarity": 2, "attack": 100, "defense": 30, "health": 70, "speed": 3, "attack_type": 2, "skill": {"category": 2, "level": 1, "value": 10, "title": "Aimed Shot"}},
+    {"id": "field_surgeon", "name": "Field Surgeon", "rarity": 2, "attack": 70, "defense": 50, "health": 80, "speed": 3, "attack_type": 0, "skill": {"category": 1, "level": 2, "title": "Stitch Up"}},
+    {"id": "sentinel", "name": "Sentinel", "rarity": 2, "attack": 80, "defense": 80, "health": 40, "speed": 1, "attack_type": 0, "skill": {"category": 3, "level": 2, "value": 10, "title": "Iron Guard"}},
+    {"id": "blood_gladiator", "name": "Blood Gladiator", "rarity": 3, "attack": 120, "defense": 50, "health": 80, "speed": 3, "attack_type": 0, "weapon_property": 3, "skill": {"category": 2, "level": 2, "value": 10, "title": "Execution"}},
+    {"id": "serpent_twins", "name": "Serpent Twins", "rarity": 3, "attack": 110, "defense": 40, "health": 100, "speed": 5, "attack_type": 1, "weapon_property": 1, "skill": {"category": 5, "level": 2, "title": "Serpent Kiss"}},
+    {"id": "trapper", "name": "Trapper", "rarity": 3, "attack": 100, "defense": 60, "health": 90, "speed": 3, "attack_type": 2, "weapon_property": 2, "skill": {"category": 4, "level": 1, "title": "Bola Volley"}},
+    {"id": "undefeated", "name": "The Undefeated", "rarity": 4, "attack": 140, "defense": 70, "health": 90, "speed": 3, "attack_type": 0, "weapon_property": 3, "skill": {"category": 2, "level": 2, "value": 12, "title": "Crowd's Verdict"}}
   ],
-  "pool_hp_multiplier": {"fight_easy": 0.5, "fight": 0.55, "elite": 0.8, "boss": 1.0},
-  "encounters": {
-    "fight_easy": [["raider"], ["cutthroat"], ["slinger"], ["thug"]],
-    "fight": [["raider", "slinger"], ["thug", "cutthroat"], ["shieldbearer", "slinger"], ["hexer", "raider"], ["cutthroat", "thug", "raider"]],
-    "elite": [["pit_champion"], ["twin_blades"], ["shieldbearer", "pit_champion"]],
-    "boss": [["warlord"]]
+  "acts": {
+    "1": {
+      "pool_hp_multiplier": {"fight_easy": 0.5, "fight": 0.55, "elite": 0.8, "boss": 1.0},
+      "encounters": {"fight_easy": [["raider"], ["cutthroat"], ["slinger"], ["thug"]], "fight": [["raider", "slinger"], ["thug", "cutthroat"], ["shieldbearer", "slinger"], ["hexer", "raider"], ["cutthroat", "thug", "raider"]], "elite": [["pit_champion"], ["twin_blades"], ["shieldbearer", "pit_champion"]], "boss": [["warlord"]]}
+    },
+    "2": {
+      "pool_hp_multiplier": {"fight_easy": 0.6, "fight": 0.7, "elite": 1.0, "exhibition": 0.75, "boss": 1.2},
+      "encounters": {"fight_easy": [["ironclad"], ["pit_brute"], ["hound_master"], ["longbow"]], "fight": [["ironclad", "longbow"], ["pit_brute", "hound_master"], ["sentinel", "field_surgeon"], ["longbow", "field_surgeon"], ["pit_brute", "ironclad", "hound_master"]], "elite": [["blood_gladiator"], ["serpent_twins"], ["trapper"], ["sentinel", "blood_gladiator"]], "exhibition": [["longbow", "hound_master"], ["sentinel", "pit_brute"]], "boss": [["undefeated"]]}
+    }
   }
 }

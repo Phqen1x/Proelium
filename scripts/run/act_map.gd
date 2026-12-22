@@ -1,23 +1,43 @@
 extends RefCounted
 ## One act's branching map: rows of nodes, each linked to one or two nodes in
 ## the next row, ending in a single boss node. About 15 nodes per act.
+## From Act 2 on, the map also has arena events and a shop.
 
 const REGULAR_ROWS := 6
 
-## kind -> [weight, earliest row]
-const KIND_WEIGHTS := {
-	"fight": [45, 0],
-	"recruit": [20, 1],
-	"elite": [15, 2],
-	"rest": [20, 2],
+## act -> kind -> [weight, earliest row]. Acts past the last entry use the last one.
+const KIND_WEIGHTS_BY_ACT := {
+	1: {
+		"fight": [45, 0],
+		"recruit": [20, 1],
+		"elite": [15, 2],
+		"rest": [20, 2],
+	},
+	2: {
+		"fight": [38, 0],
+		"event": [20, 1],
+		"recruit": [12, 1],
+		"elite": [15, 2],
+		"rest": [15, 2],
+		"shop": [10, 2],
+	},
+}
+## Kinds every map of that act has at least one of, placed on rows 2 to 4.
+const REQUIRED_KINDS_BY_ACT := {
+	1: ["elite"],
+	2: ["elite", "shop"],
 }
 
 ## Each node: {"id", "row", "col", "kind", "x" (0..1 across the row), "next": [ids]}
 var nodes: Array = []
 var rows: Array = []  ## row index -> Array of node ids
+var act := 1
+var _weights: Dictionary = {}
 
 
-func generate(rng: RandomNumberGenerator) -> void:
+func generate(rng: RandomNumberGenerator, p_act: int = 1) -> void:
+	act = p_act
+	_weights = KIND_WEIGHTS_BY_ACT.get(act, KIND_WEIGHTS_BY_ACT[KIND_WEIGHTS_BY_ACT.keys().max()])
 	nodes.clear()
 	rows.clear()
 	for r in REGULAR_ROWS + 1:
@@ -39,33 +59,43 @@ func generate(rng: RandomNumberGenerator) -> void:
 			nodes.append(new_node)
 			row_ids.append(new_node["id"])
 		rows.append(row_ids)
-	_ensure_an_elite(rng)
+	for kind in REQUIRED_KINDS_BY_ACT.get(act, ["elite"]):
+		_ensure_kind(kind, rng)
 	_link_rows(rng)
 
 
 func _pick_kind(row: int, rng: RandomNumberGenerator) -> String:
 	var total := 0
-	for kind in KIND_WEIGHTS:
-		if row >= KIND_WEIGHTS[kind][1]:
-			total += KIND_WEIGHTS[kind][0]
+	for kind in _weights:
+		if row >= _weights[kind][1]:
+			total += _weights[kind][0]
 	var roll := rng.randi_range(1, total)
-	for kind in KIND_WEIGHTS:
-		if row < KIND_WEIGHTS[kind][1]:
+	for kind in _weights:
+		if row < _weights[kind][1]:
 			continue
-		roll -= KIND_WEIGHTS[kind][0]
+		roll -= _weights[kind][0]
 		if roll <= 0:
 			return kind
 	return "fight"
 
 
-## Every act gets at least one elite fight, on rows 2 to 4.
-func _ensure_an_elite(rng: RandomNumberGenerator) -> void:
+## Makes sure the map has at least one node of `kind`, on rows 2 to 4. It
+## only turns a plain fight into it, so one required kind never replaces another.
+func _ensure_kind(kind: String, rng: RandomNumberGenerator) -> void:
 	for n in nodes:
-		if n["kind"] == "elite":
+		if n["kind"] == kind:
 			return
 	var row: int = rng.randi_range(2, REGULAR_ROWS - 2)
 	var ids: Array = rows[row]
-	nodes[ids[rng.randi_range(0, ids.size() - 1)]]["kind"] = "elite"
+	var candidates: Array = []
+	for r in range(2, REGULAR_ROWS - 1):
+		for node_id in rows[r]:
+			if nodes[node_id]["kind"] == "fight":
+				candidates.append(node_id)
+	var pick = ids[rng.randi_range(0, ids.size() - 1)]
+	if not candidates.is_empty() and nodes[pick]["kind"] != "fight":
+		pick = candidates[rng.randi_range(0, candidates.size() - 1)]
+	nodes[pick]["kind"] = kind
 
 
 func _link_rows(rng: RandomNumberGenerator) -> void:

@@ -1,5 +1,5 @@
 {
-  "_note": "Action cards. rarity sets how often a card shows up as a reward. effects run in order. kinds: strike {bonus, hits}, block {amount}, heal {level}, stun {turns}, poison {level}, attack_bonus {amount}, swap, disarm, draw {count}. Values follow snowgap: Power Strike 10, Shield Wall 10 (Guard 6 matches the Uncommon defense boost range), skill level multipliers 1.0/1.35/1.75, boost card ranges.",
+  "_note": "Action cards. rarity sets how often a card shows up as a reward. effects run in order. kinds: strike {bonus, hits}, block {amount}, heal {level}, stun {turns}, poison {level}, attack_bonus {amount}, swap, disarm, draw {count}, bleed (Maim's 3 to 7 for 3 rounds), cleanse (cures poison, bleed and stun on your front champion), energy {amount}. rarity 3 cards only show up from Act 2 on. Values follow snowgap: Power Strike 10, Shield Wall 10 (Guard 6 matches the Uncommon defense boost range), skill level multipliers 1.0/1.35/1.75, boost card ranges.",
   "starter_deck": ["strike", "strike", "strike", "strike", "guard", "guard", "guard", "mend", "tag_out", "rally"],
   "cards": [
     {"id": "strike", "name": "Strike", "cost": 1, "rarity": 0, "text": "Your front champion attacks.", "effects": [{"kind": "strike", "bonus": 0}]},
@@ -21,6 +21,13 @@
     {"id": "flurry", "name": "Flurry", "cost": 2, "rarity": 2, "text": "Attack twice.", "effects": [{"kind": "strike", "bonus": 0, "hits": 2}]},
     {"id": "war_cry", "name": "War Cry", "cost": 1, "rarity": 2, "text": "+9 damage on your next hit.", "effects": [{"kind": "attack_bonus", "amount": 9}]},
     {"id": "deathcap", "name": "Deathcap", "cost": 1, "rarity": 2, "text": "Poison level 3: 6 to 10 damage for 4 rounds.", "effects": [{"kind": "poison", "level": 3}]},
-    {"id": "second_wind", "name": "Second Wind", "cost": 2, "rarity": 2, "text": "Heal level 3: 200% of the hit this enemy usually deals.", "effects": [{"kind": "heal", "level": 3}]}
+    {"id": "second_wind", "name": "Second Wind", "cost": 2, "rarity": 2, "text": "Heal level 3: 200% of the hit this enemy usually deals.", "effects": [{"kind": "heal", "level": 3}]},
+    {"id": "rending_cut", "name": "Rending Cut", "cost": 1, "rarity": 1, "text": "Attack, then the enemy bleeds 3 to 7 for 3 rounds.", "effects": [{"kind": "strike", "bonus": 0}, {"kind": "bleed"}]},
+    {"id": "purge", "name": "Purge", "cost": 0, "rarity": 1, "text": "Cure your front champion of poison, bleed and stun.", "effects": [{"kind": "cleanse"}]},
+    {"id": "counterstance", "name": "Counterstance", "cost": 1, "rarity": 1, "text": "Block 5, and +4 damage on your next hit.", "effects": [{"kind": "block", "amount": 5}, {"kind": "attack_bonus", "amount": 4}]},
+    {"id": "adrenaline", "name": "Adrenaline", "cost": 0, "rarity": 2, "text": "+1 energy this turn. Draw 1 card.", "effects": [{"kind": "energy", "amount": 1}, {"kind": "draw", "count": 1}]},
+    {"id": "executioner", "name": "Executioner's Swing", "cost": 3, "rarity": 3, "text": "Attack with +20 damage.", "effects": [{"kind": "strike", "bonus": 20}]},
+    {"id": "whirlwind", "name": "Whirlwind", "cost": 3, "rarity": 3, "text": "Attack three times.", "effects": [{"kind": "strike", "bonus": 0, "hits": 3}]},
+    {"id": "iron_oath", "name": "Iron Oath", "cost": 2, "rarity": 3, "text": "Cure poison, bleed and stun, then Block 12.", "effects": [{"kind": "cleanse"}, {"kind": "block", "amount": 12}]}
   ]
 }

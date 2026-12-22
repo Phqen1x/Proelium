@@ -10,6 +10,8 @@ const KIND_LABELS := {
 	"elite": "Elite",
 	"rest": "Rest",
 	"recruit": "Recruit",
+	"shop": "Shop",
+	"event": "Event",
 	"boss": "BOSS",
 }
 const KIND_COLORS := {
@@ -17,6 +19,8 @@ const KIND_COLORS := {
 	"elite": Color(0.75, 0.45, 0.1),
 	"rest": Color(0.25, 0.5, 0.35),
 	"recruit": Color(0.3, 0.4, 0.7),
+	"shop": Color(0.6, 0.5, 0.15),
+	"event": Color(0.4, 0.3, 0.55),
 	"boss": Color(0.55, 0.1, 0.45),
 }
 const NODE_SIZE := Vector2(96, 40)
@@ -113,6 +117,10 @@ func _tooltip(kind: String) -> String:
 			return "Heal every champion 30%, or train one (Prestige +1)."
 		"recruit":
 			return "Swap a champion in your party for a stronger recruit."
+		"shop":
+			return "Spend gold on cards, a card removal or healing."
+		"event":
+			return "Something is happening in the arena. Choose what to do."
 		"boss":
-			return "The act boss, in a burning arena."
+			return "The act boss, in its own hazardous arena."
 	return ""
