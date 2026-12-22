@@ -3,6 +3,7 @@ extends "res://tests/test_case.gd"
 
 const Rules = preload("res://scripts/combat/rules.gd")
 const GameData = preload("res://scripts/run/game_data.gd")
+const ArenaStage = preload("res://scripts/ui/arena_stage.gd")
 
 const EFFECT_KINDS := ["strike", "block", "heal", "stun", "poison", "attack_bonus", "swap", "disarm", "draw", "bleed", "cleanse", "energy"]
 const EVENT_EFFECT_KINDS := ["gold", "hurt_all", "heal_all", "card", "remove_card", "prestige", "fight"]
@@ -124,3 +125,22 @@ func test_cards_use_known_effects_and_the_starter_deck_is_real() -> void:
 	check_eq(data.starter_deck.size(), 10)
 	for id in data.starter_deck:
 		check(data.cards.has(id), "unknown starter card " + str(id))
+
+
+func test_every_arena_and_event_has_a_3d_look_and_its_art() -> void:
+	var data = _data()
+	for id in data.arenas:
+		check(ArenaStage.THEMES.has(id), "no 3D theme for arena " + str(id))
+	for id in data.events:
+		check(ArenaStage.FEATURES.has("event_" + str(id)), "no featured prop for event " + str(id))
+		check(ResourceLoader.exists("res://art/cards/event_%s.png" % id), "no art for event " + str(id))
+	for id in data.cards:
+		check(ResourceLoader.exists("res://art/cards/%s.png" % id), "no art for card " + str(id))
+
+
+func test_every_model_the_3d_stage_names_can_be_loaded() -> void:
+	var models: Array = ["wall_segment", "crowd_stand"] + ArenaStage.FEATURES.values()
+	for look in ArenaStage.THEMES.values():
+		models.append(look["floor"])
+	for model in models:
+		check(ArenaStage.mesh_of(model) != null, "missing model " + str(model))

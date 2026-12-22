@@ -1,0 +1,128 @@
+{
+ "banner": {
+  "materials": 5,
+  "non_manifold": 0,
+  "path": "res://assets/models/arena/banner.glb",
+  "tris": 196
+ },
+ "bow": {
+  "materials": 5,
+  "non_manifold": 0,
+  "path": "res://assets/models/weapons/bow.glb",
+  "tris": 166
+ },
+ "brazier": {
+  "materials": 3,
+  "non_manifold": 0,
+  "path": "res://assets/models/arena/brazier.glb",
+  "tris": 322
+ },
+ "chest": {
+  "materials": 3,
+  "non_manifold": 0,
+  "path": "res://assets/models/props/chest.glb",
+  "tris": 404
+ },
+ "crowd_stand": {
+  "materials": 5,
+  "non_manifold": 0,
+  "path": "res://assets/models/arena/crowd_stand.glb",
+  "tris": 528
+ },
+ "crown": {
+  "materials": 2,
+  "non_manifold": 0,
+  "path": "res://assets/models/props/crown.glb",
+  "tris": 246
+ },
+ "dagger": {
+  "materials": 3,
+  "non_manifold": 0,
+  "path": "res://assets/models/weapons/dagger.glb",
+  "tris": 156
+ },
+ "floor_tile": {
+  "materials": 2,
+  "non_manifold": 0,
+  "path": "res://assets/models/arena/floor_tile.glb",
+  "tris": 220
+ },
+ "gate": {
+  "materials": 4,
+  "non_manifold": 0,
+  "path": "res://assets/models/arena/gate.glb",
+  "tris": 530
+ },
+ "gauntlet": {
+  "materials": 3,
+  "non_manifold": 0,
+  "path": "res://assets/models/weapons/gauntlet.glb",
+  "tris": 452
+ },
+ "gong": {
+  "materials": 4,
+  "non_manifold": 0,
+  "path": "res://assets/models/props/gong.glb",
+  "tris": 568
+ },
+ "pillar": {
+  "materials": 2,
+  "non_manifold": 0,
+  "path": "res://assets/models/arena/pillar.glb",
+  "tris": 508
+ },
+ "sand_tile": {
+  "materials": 2,
+  "non_manifold": 0,
+  "path": "res://assets/models/arena/sand_tile.glb",
+  "tris": 72
+ },
+ "shield": {
+  "materials": 3,
+  "non_manifold": 0,
+  "path": "res://assets/models/weapons/shield.glb",
+  "tris": 236
+ },
+ "spike_tile": {
+  "materials": 3,
+  "non_manifold": 0,
+  "path": "res://assets/models/arena/spike_tile.glb",
+  "tris": 652
+ },
+ "sword": {
+  "materials": 3,
+  "non_manifold": 0,
+  "path": "res://assets/models/weapons/sword.glb",
+  "tris": 148
+ },
+ "tent": {
+  "materials": 4,
+  "non_manifold": 0,
+  "path": "res://assets/models/props/tent.glb",
+  "tris": 202
+ },
+ "throne": {
+  "materials": 4,
+  "non_manifold": 0,
+  "path": "res://assets/models/arena/throne.glb",
+  "tris": 410
+ },
+ "training_dummy": {
+  "materials": 5,
+  "non_manifold": 0,
+  "path": "res://assets/models/props/training_dummy.glb",
+  "tris": 400
+ },
+ "wall_segment": {
+  "materials": 2,
+  "non_manifold": 0,
+  "path": "res://assets/models/arena/wall_segment.glb",
+  "tris": 616
+ },
+ "weapon_rack": {
+  "materials": 4,
+  "non_manifold": 0,
+  "path": "res://assets/models/props/weapon_rack.glb",
+  "tris": 564
+ }
+}

@@ -6,7 +6,8 @@ snowgap's battle system (rarity stat budgets, damage bands, the attack-type
 triangle, speed rolls, crits, skills, weapon traits), rebuilt in Godot.
 
 **Status: three-act prototype.** Three acts of about 15 map stops each, each
-ending in a boss. Acts 2 and 3 add arena events and a shop. All art is placeholder, and
+ending in a boss. Acts 2 and 3 add arena events and a shop. Arenas, props, weapons and card art are 3D models made for this
+project; champions and enemies are still placeholders, and
 champion, enemy, card and event names are working names until the game's world
 is settled.
 
@@ -135,6 +136,8 @@ data/enemies.json             enemies; per act, encounter tables and HP scaling 
 data/actions.json             action cards and the starter deck
 data/arenas.json              arena hazards and which acts use them
 data/events.json              arena events and their options
+assets/models/                .glb arenas, weapons and props, with report.json
+tools/blender/                scripts that build the models and card art
 art/CREDITS.md                where each image came from and its licence
 tests/                        test runner and tests
 ```
@@ -142,6 +145,21 @@ tests/                        test runner and tests
 Gameplay lives in `scripts/combat` and `scripts/run` with no UI code, so it can
 be tested headless. Every random roll goes through a seeded
 `RandomNumberGenerator`; the same seed replays the same run.
+
+## 3D assets
+
+`CLAUDE.md` sets the rules. The models are generated from code:
+
+```sh
+pip install bpy                              # Blender 5.x as a Python module
+python tools/blender/build_assets.py         # assets/models/**/*.glb
+python tools/blender/render_art.py           # art/cards/*.png
+godot --headless --path . --import
+```
+
+`assets/models/report.json` lists each model's triangle count, material count
+and path. The arenas are scenery with no collision, since nothing in the game
+moves through them.
 
 ## Adding content
 

@@ -4,8 +4,9 @@ Every image the game ships, or shows on the Steam page and in trailers, needs
 clear permission for commercial use: one you made, one bought with a commercial
 licence, or one in the public domain. Record each one here before it goes in.
 
-Right now every card and event shows a coloured box marked PLACEHOLDER ART. No images are
-in the game yet.
+Card and event images in `art/cards/` are renders of this repository's own
+models (`python tools/blender/render_art.py`). Champions and enemies still show a
+box marked PLACEHOLDER ART.
 
 ## How to add a card image
 
@@ -18,3 +19,5 @@ in the game yet.
 
 | File | Used for | Source (link or "made by me") | Licence | Commercial use OK? | Date added |
 |------|----------|-------------------------------|---------|--------------------|------------|
+| `art/cards/*.png` | card and event art | made for this project by `tools/blender/render_art.py` | Project's own | Yes | 2026-12-22 |
+| `assets/models/**/*.glb` | 3D arenas, weapons, props | made for this project by `tools/blender/build_assets.py` | Project's own | Yes | 2026-12-22 |
