@@ -28,6 +28,9 @@
     {"id": "adrenaline", "name": "Adrenaline", "cost": 0, "rarity": 2, "text": "+1 energy this turn. Draw 1 card.", "effects": [{"kind": "energy", "amount": 1}, {"kind": "draw", "count": 1}]},
     {"id": "executioner", "name": "Executioner's Swing", "cost": 3, "rarity": 3, "text": "Attack with +20 damage.", "effects": [{"kind": "strike", "bonus": 20}]},
     {"id": "whirlwind", "name": "Whirlwind", "cost": 3, "rarity": 3, "text": "Attack three times.", "effects": [{"kind": "strike", "bonus": 0, "hits": 3}]},
-    {"id": "iron_oath", "name": "Iron Oath", "cost": 2, "rarity": 3, "text": "Cure poison, bleed and stun, then Block 12.", "effects": [{"kind": "cleanse"}, {"kind": "block", "amount": 12}]}
+    {"id": "iron_oath", "name": "Iron Oath", "cost": 2, "rarity": 3, "text": "Cure poison, bleed and stun, then Block 12.", "effects": [{"kind": "cleanse"}, {"kind": "block", "amount": 12}]},
+    {"id": "kingslayer", "name": "Kingslayer", "cost": 2, "rarity": 3, "text": "Attack with +8 damage, then the enemy bleeds 3 to 7 for 3 rounds.", "effects": [{"kind": "strike", "bonus": 8}, {"kind": "bleed"}]},
+    {"id": "last_stand", "name": "Last Stand", "cost": 2, "rarity": 3, "text": "Block 8, and +10 damage on your next hit.", "effects": [{"kind": "block", "amount": 8}, {"kind": "attack_bonus", "amount": 10}]},
+    {"id": "royal_remedy", "name": "Royal Remedy", "cost": 2, "rarity": 3, "text": "Cure poison, bleed and stun, then Heal level 3.", "effects": [{"kind": "cleanse"}, {"kind": "heal", "level": 3}]}
   ]
 }

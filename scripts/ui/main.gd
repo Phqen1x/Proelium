@@ -701,7 +701,7 @@ func show_act_cleared() -> void:
 	var title := _label("Act %d cleared!" % run.act, 44, ACTIVE_COLOR)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
-	var text := _para("The crowd carries you out of the arena. Before Act %d, every champion heals %d%% of max HP. Act %d has tougher enemies, arena events and a shop. Gold: %d." % [
+	var text := _para("The crowd carries you out of the arena. Before Act %d, every champion heals %d%% of max HP. Act %d has tougher enemies. Gold: %d." % [
 		run.act + 1, int(RunState.ACT_HEAL_SHARE * 100), run.act + 1, run.gold], 18)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(text)

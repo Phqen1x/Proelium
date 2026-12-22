@@ -6,7 +6,7 @@ const GameData = preload("res://scripts/run/game_data.gd")
 
 const EFFECT_KINDS := ["strike", "block", "heal", "stun", "poison", "attack_bonus", "swap", "disarm", "draw", "bleed", "cleanse", "energy"]
 const EVENT_EFFECT_KINDS := ["gold", "hurt_all", "heal_all", "card", "remove_card", "prestige", "fight"]
-const ACTS := [1, 2]
+const ACTS := [1, 2, 3]
 
 
 func _data():
@@ -89,11 +89,13 @@ func test_act_two_enemies_are_tougher_than_act_one() -> void:
 		var boss_id: String = data.encounters(act)["boss"][0][0]
 		check(int(data.enemies[boss_id]["rarity"]) >= Rules.Rarity.LEGENDARY, "act %d boss" % act)
 	check(best[2] > best[1])
+	check(best[3] >= best[2])
 
 
 func test_events_use_known_effects_pools_and_arenas() -> void:
 	var data = _data()
 	check(not data.event_ids(2).is_empty(), "act 2 has events")
+	check(not data.event_ids(3).is_empty(), "act 3 has events")
 	for ev in data.events.values():
 		check(ev.get("options", []).size() >= 2, ev["id"])
 		var has_free_option := false

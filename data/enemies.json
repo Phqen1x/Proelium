@@ -19,7 +19,17 @@
     {"id": "blood_gladiator", "name": "Blood Gladiator", "rarity": 3, "attack": 120, "defense": 50, "health": 80, "speed": 3, "attack_type": 0, "weapon_property": 3, "skill": {"category": 2, "level": 2, "value": 10, "title": "Execution"}},
     {"id": "serpent_twins", "name": "Serpent Twins", "rarity": 3, "attack": 110, "defense": 40, "health": 100, "speed": 5, "attack_type": 1, "weapon_property": 1, "skill": {"category": 5, "level": 2, "title": "Serpent Kiss"}},
     {"id": "trapper", "name": "Trapper", "rarity": 3, "attack": 100, "defense": 60, "health": 90, "speed": 3, "attack_type": 2, "weapon_property": 2, "skill": {"category": 4, "level": 1, "title": "Bola Volley"}},
-    {"id": "undefeated", "name": "The Undefeated", "rarity": 4, "attack": 140, "defense": 70, "health": 90, "speed": 3, "attack_type": 0, "weapon_property": 3, "skill": {"category": 2, "level": 2, "value": 12, "title": "Crowd's Verdict"}}
+    {"id": "undefeated", "name": "The Undefeated", "rarity": 4, "attack": 140, "defense": 70, "health": 90, "speed": 3, "attack_type": 0, "weapon_property": 3, "skill": {"category": 2, "level": 2, "value": 12, "title": "Crowd's Verdict"}},
+    {"id": "crown_guard", "name": "Crown Guard", "rarity": 3, "attack": 90, "defense": 100, "health": 60, "speed": 2, "attack_type": 0, "skill": {"category": 3, "level": 2, "value": 10, "title": "Royal Guard"}},
+    {"id": "headsman", "name": "Headsman", "rarity": 3, "attack": 130, "defense": 50, "health": 70, "speed": 2, "attack_type": 0, "weapon_property": 3, "skill": {"category": 2, "level": 2, "value": 12, "title": "Final Cut"}},
+    {"id": "shade_dancer", "name": "Shade Dancer", "rarity": 3, "attack": 120, "defense": 40, "health": 90, "speed": 5, "attack_type": 1, "weapon_property": 1, "skill": {"category": 5, "level": 2, "title": "Black Venom"}},
+    {"id": "siege_archer", "name": "Siege Archer", "rarity": 3, "attack": 130, "defense": 40, "health": 80, "speed": 3, "attack_type": 2, "skill": {"category": 2, "level": 2, "value": 12, "title": "Piercing Bolt"}},
+    {"id": "chain_keeper", "name": "Chain Keeper", "rarity": 3, "attack": 90, "defense": 70, "health": 90, "speed": 3, "attack_type": 2, "weapon_property": 2, "skill": {"category": 4, "level": 1, "title": "Iron Chains"}},
+    {"id": "royal_physician", "name": "Royal Physician", "rarity": 3, "attack": 80, "defense": 60, "health": 110, "speed": 3, "attack_type": 1, "skill": {"category": 1, "level": 2, "title": "Crimson Draught"}},
+    {"id": "colossus", "name": "Colossus", "rarity": 4, "attack": 130, "defense": 90, "health": 80, "speed": 1, "attack_type": 0, "weapon_property": 3, "skill": {"category": 4, "level": 1, "title": "Earthshaker"}},
+    {"id": "twin_crowns", "name": "Heir of Blades", "rarity": 4, "attack": 140, "defense": 60, "health": 100, "speed": 5, "attack_type": 1, "weapon_property": 1, "skill": {"category": 2, "level": 2, "value": 12, "title": "Royal Flourish"}},
+    {"id": "pit_oracle", "name": "Pit Oracle", "rarity": 4, "attack": 120, "defense": 70, "health": 110, "speed": 4, "attack_type": 2, "weapon_property": 2, "skill": {"category": 5, "level": 3, "title": "Doom Draught"}},
+    {"id": "sovereign", "name": "The Sovereign", "rarity": 4, "attack": 140, "defense": 70, "health": 90, "speed": 4, "attack_type": 2, "weapon_property": 2, "skill": {"category": 5, "level": 2, "title": "Crown's Decree"}}
   ],
   "acts": {
     "1": {
@@ -29,6 +39,10 @@
     "2": {
       "pool_hp_multiplier": {"fight_easy": 0.6, "fight": 0.7, "elite": 1.0, "exhibition": 0.75, "boss": 1.2},
       "encounters": {"fight_easy": [["ironclad"], ["pit_brute"], ["hound_master"], ["longbow"]], "fight": [["ironclad", "longbow"], ["pit_brute", "hound_master"], ["sentinel", "field_surgeon"], ["longbow", "field_surgeon"], ["pit_brute", "ironclad", "hound_master"]], "elite": [["blood_gladiator"], ["serpent_twins"], ["trapper"], ["sentinel", "blood_gladiator"]], "exhibition": [["longbow", "hound_master"], ["sentinel", "pit_brute"]], "boss": [["undefeated"]]}
+    },
+    "3": {
+      "pool_hp_multiplier": {"fight_easy": 0.8, "fight": 0.9, "elite": 1.2, "exhibition": 0.9, "boss": 1.65},
+      "encounters": {"fight_easy": [["crown_guard"], ["headsman"], ["shade_dancer"], ["siege_archer"]], "fight": [["crown_guard", "siege_archer"], ["headsman", "royal_physician"], ["chain_keeper", "shade_dancer"], ["siege_archer", "royal_physician"], ["shade_dancer", "headsman"]], "elite": [["colossus"], ["twin_crowns"], ["pit_oracle"], ["crown_guard", "colossus"]], "exhibition": [["shade_dancer", "siege_archer"], ["crown_guard", "chain_keeper"]], "boss": [["sovereign"]]}
     }
   }
 }

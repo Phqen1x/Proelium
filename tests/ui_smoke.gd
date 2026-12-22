@@ -1,6 +1,6 @@
 extends SceneTree
 ## Plays whole runs through the real UI code with a simple bot, to catch
-## script errors in the screens. Runs go through both acts, including shops,
+## script errors in the screens. Runs go through all three acts, including shops,
 ## arena events and the break between acts. Prints how each run ended.
 ##   godot --headless --path . -s tests/ui_smoke.gd
 
@@ -20,7 +20,7 @@ func _initialize() -> void:
 		main._start_run(main.data.leaders[r % main.data.leaders.size()])
 		var run = main.run
 		var guard := 0
-		while not run.won and not run.lost and guard < 400:
+		while not run.won and not run.lost and guard < 600:
 			guard += 1
 			if run.act_cleared:
 				main._start_next_act()

@@ -21,11 +21,20 @@ const KIND_WEIGHTS_BY_ACT := {
 		"rest": [15, 2],
 		"shop": [10, 2],
 	},
+	3: {
+		"fight": [34, 0],
+		"event": [20, 1],
+		"recruit": [12, 1],
+		"elite": [18, 2],
+		"rest": [16, 2],
+		"shop": [12, 2],
+	},
 }
 ## Kinds every map of that act has at least one of, placed on rows 2 to 4.
 const REQUIRED_KINDS_BY_ACT := {
 	1: ["elite"],
 	2: ["elite", "shop"],
+	3: ["elite", "shop"],
 }
 
 ## Each node: {"id", "row", "col", "kind", "x" (0..1 across the row), "next": [ids]}
@@ -85,16 +94,17 @@ func _ensure_kind(kind: String, rng: RandomNumberGenerator) -> void:
 	for n in nodes:
 		if n["kind"] == kind:
 			return
-	var row: int = rng.randi_range(2, REGULAR_ROWS - 2)
-	var ids: Array = rows[row]
-	var candidates: Array = []
+	var required: Array = REQUIRED_KINDS_BY_ACT.get(act, ["elite"])
+	var fights: Array = []
+	var others: Array = []
 	for r in range(2, REGULAR_ROWS - 1):
 		for node_id in rows[r]:
 			if nodes[node_id]["kind"] == "fight":
-				candidates.append(node_id)
-	var pick = ids[rng.randi_range(0, ids.size() - 1)]
-	if not candidates.is_empty() and nodes[pick]["kind"] != "fight":
-		pick = candidates[rng.randi_range(0, candidates.size() - 1)]
+				fights.append(node_id)
+			elif not (nodes[node_id]["kind"] in required):
+				others.append(node_id)
+	var candidates: Array = fights if not fights.is_empty() else others
+	var pick: int = candidates[rng.randi_range(0, candidates.size() - 1)]
 	nodes[pick]["kind"] = kind
 
 

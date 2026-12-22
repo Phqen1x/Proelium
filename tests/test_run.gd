@@ -16,7 +16,7 @@ func _data():
 func test_map_has_a_single_boss_at_the_top_and_about_fifteen_nodes() -> void:
 	for seed_value in 60:
 		var m = ActMap.new()
-		m.generate(seeded_rng(seed_value), 1 + seed_value % 2)
+		m.generate(seeded_rng(seed_value), 1 + seed_value % 3)
 		check(m.nodes.size() >= 13 and m.nodes.size() <= 19, "node count %d" % m.nodes.size())
 		var bosses := 0
 		var elites := 0
@@ -33,7 +33,7 @@ func test_map_has_a_single_boss_at_the_top_and_about_fifteen_nodes() -> void:
 func test_every_map_node_is_reachable_and_every_path_reaches_the_boss() -> void:
 	for seed_value in 60:
 		var m = ActMap.new()
-		m.generate(seeded_rng(seed_value), 1 + seed_value % 2)
+		m.generate(seeded_rng(seed_value), 1 + seed_value % 3)
 		var seen := {}
 		var frontier: Array = m.start_node_ids().duplicate()
 		while not frontier.is_empty():
@@ -171,23 +171,25 @@ func test_beating_the_act_one_boss_moves_you_to_act_two() -> void:
 	check_eq(run.party[0].hp, 1 + int(run.party[0].max_hp() * RunState.ACT_HEAL_SHARE))
 
 
-func test_beating_the_act_two_boss_wins_the_run() -> void:
+func test_only_the_final_boss_wins_the_run() -> void:
 	var data = _data()
 	var run = RunState.new()
 	run.start(data, "vanguard", 3)
+	for act in [1, 2]:
+		_walk_to_boss(run)
+		run.battle.state = Battle.State.WON
+		check(run.finish_battle(), "act %d is not the last" % act)
+		check(run.act_cleared and not run.won)
+		run.start_next_act()
 	_walk_to_boss(run)
-	run.battle.state = Battle.State.WON
-	run.finish_battle()
-	run.start_next_act()
-	_walk_to_boss(run)
-	check_eq(run.battle.active_enemy().id, data.encounters(2)["boss"][0][0])
+	check_eq(run.act, GameData.FINAL_ACT)
+	check_eq(run.battle.active_enemy().id, data.encounters(3)["boss"][0][0])
 	check(run.battle.active_enemy().is_boss)
-	check(data.arenas.has(run.battle.arena.get("id", "")))
-	check(run.battle.arena.get("id", "") in data.boss_arena_ids(2))
+	check(run.battle.arena.get("id", "") in data.boss_arena_ids(3))
 	run.battle.state = Battle.State.WON
 	check(not run.finish_battle())
 	check(run.won)
-	check_eq(run.acts_cleared, 2)
+	check_eq(run.acts_cleared, 3)
 
 
 func test_act_two_fights_use_act_two_enemies() -> void:

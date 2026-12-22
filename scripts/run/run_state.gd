@@ -2,8 +2,8 @@ extends RefCounted
 ## Everything about one run: the party, the deck, gold, the act map and where
 ## you are on it. Builds each fight from the node you step on.
 ##
-## The prototype has two acts. Beating Act 1's boss takes you to Act 2;
-## beating Act 2's boss (GameData.FINAL_ACT) wins the run.
+## The prototype has three acts. Beating an act's boss takes you to the next;
+## beating Act 3's boss (GameData.FINAL_ACT) wins the run.
 
 const Rules = preload("res://scripts/combat/rules.gd")
 const Combatant = preload("res://scripts/combat/combatant.gd")
@@ -29,6 +29,11 @@ const REWARD_RARITY_WEIGHTS := {
 		"elite": [10, 40, 35, 15],
 		"boss": [0, 15, 50, 35],
 	},
+	3: {
+		"fight": [20, 40, 30, 10],
+		"elite": [0, 30, 40, 30],
+		"boss": [0, 0, 40, 60],
+	},
 }
 ## Gold for winning, [low, high] per battle kind. Later acts pay more (ACT_GOLD_SCALE).
 const GOLD_REWARD := {
@@ -36,7 +41,7 @@ const GOLD_REWARD := {
 	"elite": [30, 40],
 	"boss": [60, 75],
 }
-const ACT_GOLD_SCALE := {1: 1.0, 2: 1.25}
+const ACT_GOLD_SCALE := {1: 1.0, 2: 1.25, 3: 1.5}
 ## Shop prices by card rarity: Common, Uncommon, Rare, Legendary.
 const SHOP_CARD_PRICES := [35, 55, 85, 130]
 ## Shop card slots by rarity, in order.
