@@ -24,6 +24,12 @@ PALETTE = {
     "cloth_cream": ("cbbf9f", 0.9, 0.0, 0.0),
     "leather": ("7a5136", 0.7, 0.0, 0.0),
     "flame": ("ff8a2a", 0.5, 0.0, 3.0),
+    "cloth_green": ("3f6136", 0.9, 0.0, 0.0),
+    "cloth_black": ("26222a", 0.9, 0.0, 0.0),
+    "cloth_violet": ("503671", 0.9, 0.0, 0.0),
+    "skin_a": ("e0ac86", 0.75, 0.0, 0.0),
+    "skin_b": ("b97a52", 0.75, 0.0, 0.0),
+    "skin_c": ("70462f", 0.75, 0.0, 0.0),
 }
 
 
@@ -61,6 +67,7 @@ class Builder:
 
     def __init__(self):
         self.parts = []
+        self.place = Matrix.Identity(4)  ## applied to every new primitive
 
     def _add(self, bm, mat, loc, rot, bevel):
         if bevel:
@@ -70,7 +77,7 @@ class Builder:
         rx, ry, rz = (math.radians(a) for a in rot)
         matrix = (Matrix.Translation(loc) @ Matrix.Rotation(rz, 4, "Z")
                   @ Matrix.Rotation(ry, 4, "Y") @ Matrix.Rotation(rx, 4, "X"))
-        bm.transform(matrix)
+        bm.transform(self.place @ matrix)
         mesh = bpy.data.meshes.new("part")
         bm.to_mesh(mesh)
         bm.free()

@@ -4,7 +4,9 @@ extends SubViewportContainer
 ## renders only when the scene or its size changes.
 
 const MODEL_DIR := "res://assets/models/"
-const CATEGORIES := ["arena", "props", "weapons"]
+const CATEGORIES := ["arena", "props", "weapons", "champions", "enemies"]
+const FIGHTER_SCALE := 1.5
+const CAMERA_FOV := 45.0
 
 ## Per place: floor mesh, sun colour, ambient colour, sky colour and what
 ## stands in it. Arena ids match data/arenas.json.
@@ -33,6 +35,10 @@ static var _meshes := {}
 var current := ""
 var _viewport: SubViewport
 var _world: Node3D
+var _camera: Camera3D
+var _fighters: Node3D
+var _fighter_key := ""
+var _fighter_spots: Array = []
 
 
 func _init() -> void:
@@ -44,7 +50,7 @@ func _init() -> void:
 	_viewport.msaa_3d = Viewport.MSAA_4X
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_viewport)
-	resized.connect(_redraw)
+	resized.connect(_on_resized)
 
 
 static func mesh_of(model: String) -> Mesh:
@@ -65,6 +71,8 @@ func show_place(place: String) -> void:
 	if place == current:
 		return
 	current = place
+	_fighter_key = ""
+	_fighter_spots = []
 	if _world != null:
 		_world.queue_free()
 	_world = Node3D.new()
@@ -73,8 +81,51 @@ func show_place(place: String) -> void:
 	var look: Dictionary = THEMES[theme_id]
 	_add_lights(look)
 	_add_camera()
+	_fighters = Node3D.new()
+	_world.add_child(_fighters)
 	for model in _layout(look, FEATURES.get(place, "")):
 		_add_multimesh(model[0], model[1])
+	_redraw()
+
+
+## Stands fighters in the arena. Each spot is [model id, screen x, screen y,
+## turn in degrees]: x and y are fractions of the screen where the feet go, so
+## they line up with the gaps in the UI at any window size.
+func set_fighters(spots: Array) -> void:
+	var key := str(spots)
+	if key == _fighter_key:
+		return
+	_fighter_key = key
+	_fighter_spots = spots
+	_place_fighters()
+
+
+func _place_fighters() -> void:
+	if _fighters == null:
+		return
+	for child in _fighters.get_children():
+		child.queue_free()
+	var shape := size if size.y > 0 else Vector2(1280, 720)
+	var half := tan(deg_to_rad(CAMERA_FOV) / 2.0)
+	for spot in _fighter_spots:
+		var mesh := mesh_of(spot[0])
+		if mesh == null:
+			push_warning("Missing model: " + str(spot[0]))
+			continue
+		# Cast a ray through that screen point onto the ground.
+		var ray := _camera.transform.basis * Vector3(
+			(spot[1] - 0.5) * 2.0 * half * shape.x / shape.y, (0.5 - spot[2]) * 2.0 * half, -1.0)
+		var at := _camera.position + ray * (-_camera.position.y / ray.y)
+		var node := MeshInstance3D.new()
+		node.mesh = mesh
+		var basis := Basis(Vector3.UP, deg_to_rad(spot[3])).scaled(Vector3.ONE * FIGHTER_SCALE)
+		node.transform = Transform3D(basis, at)
+		_fighters.add_child(node)
+	_redraw()
+
+
+func _on_resized() -> void:
+	_place_fighters()
 	_redraw()
 
 
@@ -172,11 +223,11 @@ func _add_lights(look: Dictionary) -> void:
 
 
 func _add_camera() -> void:
-	var camera := Camera3D.new()
-	camera.fov = 45.0
-	camera.position = Vector3(0, 6.0, 9.5)
-	_world.add_child(camera)
-	camera.look_at(Vector3(0, 0.8, -2.5))
+	_camera = Camera3D.new()
+	_camera.fov = CAMERA_FOV
+	var from := Vector3(0, 6.0, 9.5)
+	_camera.transform = Transform3D(Basis(), from).looking_at(Vector3(0, 0.8, -2.5))
+	_world.add_child(_camera)
 
 
 func _redraw() -> void:

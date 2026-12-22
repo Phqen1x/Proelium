@@ -1,9 +1,27 @@
 {
+ "ashen_paragon": {
+  "materials": 8,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/ashen_paragon.glb",
+  "tris": 3476
+ },
  "banner": {
   "materials": 5,
   "non_manifold": 0,
   "path": "res://assets/models/arena/banner.glb",
   "tris": 196
+ },
+ "bladedancer": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/bladedancer.glb",
+  "tris": 3392
+ },
+ "blood_gladiator": {
+  "materials": 9,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/blood_gladiator.glb",
+  "tris": 3200
  },
  "bow": {
   "materials": 5,
@@ -11,17 +29,41 @@
   "path": "res://assets/models/weapons/bow.glb",
   "tris": 166
  },
+ "brawler": {
+  "materials": 6,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/brawler.glb",
+  "tris": 3736
+ },
  "brazier": {
   "materials": 3,
   "non_manifold": 0,
   "path": "res://assets/models/arena/brazier.glb",
   "tris": 322
  },
+ "bulwark": {
+  "materials": 9,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/bulwark.glb",
+  "tris": 3504
+ },
+ "chain_keeper": {
+  "materials": 11,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/chain_keeper.glb",
+  "tris": 3406
+ },
  "chest": {
   "materials": 3,
   "non_manifold": 0,
   "path": "res://assets/models/props/chest.glb",
   "tris": 404
+ },
+ "colossus": {
+  "materials": 10,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/colossus.glb",
+  "tris": 3480
  },
  "crowd_stand": {
   "materials": 5,
@@ -35,11 +77,35 @@
   "path": "res://assets/models/props/crown.glb",
   "tris": 246
  },
+ "crown_guard": {
+  "materials": 9,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/crown_guard.glb",
+  "tris": 3436
+ },
+ "cutthroat": {
+  "materials": 6,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/cutthroat.glb",
+  "tris": 3100
+ },
  "dagger": {
   "materials": 3,
   "non_manifold": 0,
   "path": "res://assets/models/weapons/dagger.glb",
   "tris": 156
+ },
+ "duelist": {
+  "materials": 6,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/duelist.glb",
+  "tris": 3144
+ },
+ "field_surgeon": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/field_surgeon.glb",
+  "tris": 3140
  },
  "floor_tile": {
   "materials": 2,
@@ -65,11 +131,107 @@
   "path": "res://assets/models/props/gong.glb",
   "tris": 568
  },
+ "headsman": {
+  "materials": 9,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/headsman.glb",
+  "tris": 3200
+ },
+ "hexer": {
+  "materials": 9,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/hexer.glb",
+  "tris": 3082
+ },
+ "hound_master": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/hound_master.glb",
+  "tris": 3392
+ },
+ "ironclad": {
+  "materials": 8,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/ironclad.glb",
+  "tris": 3460
+ },
+ "ironheart": {
+  "materials": 8,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/ironheart.glb",
+  "tris": 3504
+ },
+ "longbow": {
+  "materials": 10,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/longbow.glb",
+  "tris": 3306
+ },
+ "marksman": {
+  "materials": 9,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/marksman.glb",
+  "tris": 3082
+ },
+ "nightfletch": {
+  "materials": 11,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/nightfletch.glb",
+  "tris": 3450
+ },
+ "oathkeeper": {
+  "materials": 9,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/oathkeeper.glb",
+  "tris": 3548
+ },
+ "pathfinder": {
+  "materials": 10,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/pathfinder.glb",
+  "tris": 3306
+ },
  "pillar": {
   "materials": 2,
   "non_manifold": 0,
   "path": "res://assets/models/arena/pillar.glb",
   "tris": 508
+ },
+ "pit_brute": {
+  "materials": 6,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/pit_brute.glb",
+  "tris": 3736
+ },
+ "pit_champion": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/pit_champion.glb",
+  "tris": 3160
+ },
+ "pit_oracle": {
+  "materials": 12,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/pit_oracle.glb",
+  "tris": 3430
+ },
+ "raider": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/raider.glb",
+  "tris": 3172
+ },
+ "reaver": {
+  "materials": 8,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/reaver.glb",
+  "tris": 3200
+ },
+ "royal_physician": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/royal_physician.glb",
+  "tris": 3412
  },
  "sand_tile": {
   "materials": 2,
@@ -77,17 +239,77 @@
   "path": "res://assets/models/arena/sand_tile.glb",
   "tris": 72
  },
+ "sentinel": {
+  "materials": 9,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/sentinel.glb",
+  "tris": 3436
+ },
+ "serpent_twins": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/serpent_twins.glb",
+  "tris": 3432
+ },
+ "shade_dancer": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/shade_dancer.glb",
+  "tris": 3412
+ },
  "shield": {
   "materials": 3,
   "non_manifold": 0,
   "path": "res://assets/models/weapons/shield.glb",
   "tris": 236
  },
+ "shieldbearer": {
+  "materials": 8,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/shieldbearer.glb",
+  "tris": 3460
+ },
+ "siege_archer": {
+  "materials": 10,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/siege_archer.glb",
+  "tris": 3346
+ },
+ "skirmisher": {
+  "materials": 6,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/skirmisher.glb",
+  "tris": 3168
+ },
+ "slinger": {
+  "materials": 9,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/slinger.glb",
+  "tris": 3014
+ },
+ "snarecaster": {
+  "materials": 11,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/snarecaster.glb",
+  "tris": 3406
+ },
+ "sovereign": {
+  "materials": 12,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/sovereign.glb",
+  "tris": 3516
+ },
  "spike_tile": {
   "materials": 3,
   "non_manifold": 0,
   "path": "res://assets/models/arena/spike_tile.glb",
   "tris": 652
+ },
+ "stormbow": {
+  "materials": 10,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/stormbow.glb",
+  "tris": 3346
  },
  "sword": {
   "materials": 3,
@@ -107,17 +329,77 @@
   "path": "res://assets/models/arena/throne.glb",
   "tris": 410
  },
+ "thug": {
+  "materials": 6,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/thug.glb",
+  "tris": 3980
+ },
+ "titan": {
+  "materials": 9,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/titan.glb",
+  "tris": 3480
+ },
  "training_dummy": {
   "materials": 5,
   "non_manifold": 0,
   "path": "res://assets/models/props/training_dummy.glb",
   "tris": 400
  },
+ "trapper": {
+  "materials": 12,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/trapper.glb",
+  "tris": 3406
+ },
+ "twin_blades": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/twin_blades.glb",
+  "tris": 3392
+ },
+ "twin_crowns": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/twin_crowns.glb",
+  "tris": 3476
+ },
+ "twinfang": {
+  "materials": 8,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/twinfang.glb",
+  "tris": 3432
+ },
+ "undefeated": {
+  "materials": 8,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/undefeated.glb",
+  "tris": 3310
+ },
+ "vanguard": {
+  "materials": 8,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/vanguard.glb",
+  "tris": 3172
+ },
  "wall_segment": {
   "materials": 2,
   "non_manifold": 0,
   "path": "res://assets/models/arena/wall_segment.glb",
   "tris": 616
+ },
+ "warden": {
+  "materials": 7,
+  "non_manifold": 0,
+  "path": "res://assets/models/champions/warden.glb",
+  "tris": 3460
+ },
+ "warlord": {
+  "materials": 11,
+  "non_manifold": 0,
+  "path": "res://assets/models/enemies/warlord.glb",
+  "tris": 3450
  },
  "weapon_rack": {
   "materials": 4,

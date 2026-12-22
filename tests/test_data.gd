@@ -144,3 +144,10 @@ func test_every_model_the_3d_stage_names_can_be_loaded() -> void:
 		models.append(look["floor"])
 	for model in models:
 		check(ArenaStage.mesh_of(model) != null, "missing model " + str(model))
+
+
+func test_every_champion_and_enemy_has_a_model_and_a_portrait() -> void:
+	var data = _data()
+	for id in data.champions.keys() + data.enemies.keys():
+		check(ArenaStage.mesh_of(id) != null, "no model for " + str(id))
+		check(ResourceLoader.exists("res://art/cards/%s.png" % id), "no portrait for " + str(id))

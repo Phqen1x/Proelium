@@ -6,8 +6,8 @@ snowgap's battle system (rarity stat budgets, damage bands, the attack-type
 triangle, speed rolls, crits, skills, weapon traits), rebuilt in Godot.
 
 **Status: three-act prototype.** Three acts of about 15 map stops each, each
-ending in a boss. Acts 2 and 3 add arena events and a shop. Arenas, props, weapons and card art are 3D models made for this
-project; champions and enemies are still placeholders, and
+ending in a boss. Acts 2 and 3 add arena events and a shop. Arenas, champions, enemies and card art are 3D models built for
+this project, and
 champion, enemy, card and event names are working names until the game's world
 is settled.
 
@@ -136,7 +136,7 @@ data/enemies.json             enemies; per act, encounter tables and HP scaling 
 data/actions.json             action cards and the starter deck
 data/arenas.json              arena hazards and which acts use them
 data/events.json              arena events and their options
-assets/models/                .glb arenas, weapons and props, with report.json
+assets/models/                .glb fighters, arenas, weapons and props, with report.json
 tools/blender/                scripts that build the models and card art
 art/CREDITS.md                where each image came from and its licence
 tests/                        test runner and tests
@@ -155,6 +155,13 @@ pip install bpy                              # Blender 5.x as a Python module
 python tools/blender/build_assets.py         # assets/models/**/*.glb
 python tools/blender/render_art.py           # art/cards/*.png
 godot --headless --path . --import
+```
+
+Champions and enemies need the CC0 Human Base Meshes bundle, unzipped from
+<https://download.blender.org/demo/asset-bundles/human-base-meshes/>:
+
+```sh
+python tools/blender/build_fighters.py --base path/to/human_base_meshes_bundle.blend
 ```
 
 `assets/models/report.json` lists each model's triangle count, material count

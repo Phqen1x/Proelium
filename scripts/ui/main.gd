@@ -4,9 +4,9 @@ extends Control
 ## battle, reward, rest, recruit, shop, arena event, the break between acts,
 ## and the end of the run.
 ##
-## Art: every champion and card shows a coloured placeholder box marked
-## "PLACEHOLDER ART". Drop an image at res://art/cards/<id>.png (and record its
-## licence in art/CREDITS.md) and it shows instead.
+## Art: res://art/cards/<id>.png is shown for a champion, enemy, card or event
+## (rendered by tools/blender/). A missing image shows a box marked
+## "PLACEHOLDER ART". Behind the UI, ArenaStage draws the arena in 3D.
 
 const Rules = preload("res://scripts/combat/rules.gd")
 const Battle = preload("res://scripts/combat/battle.gd")
@@ -239,6 +239,10 @@ func show_title() -> void:
 	buttons.add_child(_button("Start a run", show_leader_pick, 24))
 	buttons.add_child(_button("Quit", func(): get_tree().quit(), 18))
 	box.add_child(_centered(buttons))
+	var line_up: Array = []
+	for n in data.leaders.size():
+		line_up.append([data.leaders[n], [0.18, 0.3, 0.76][n % 3], 0.86, [25.0, 10.0, -25.0][n % 3]])
+	_stage.set_fighters(line_up)
 
 
 func show_leader_pick() -> void:
@@ -357,7 +361,7 @@ func show_battle() -> void:
 	for i in b.enemies.size():
 		var e = b.enemies[i]
 		if e.is_alive() or i == b.enemy_index:
-			top.add_child(_fighter_panel(e, i == b.enemy_index and e.is_alive(), "", Callable(), 190, 36))
+			top.add_child(_fighter_panel(e, i == b.enemy_index and e.is_alive(), "", Callable(), 190, 56))
 	box.add_child(top)
 
 	# Party and log
@@ -368,9 +372,19 @@ func show_battle() -> void:
 	for i in b.party.size():
 		var c = b.party[i]
 		var label := "Swap in" if i in targets else ""
-		middle.add_child(_fighter_panel(c, i == b.active_index, label, _on_swap_target.bind(i), 190, 36))
+		middle.add_child(_fighter_panel(c, i == b.active_index, label, _on_swap_target.bind(i), 190, 56))
+	# A gap where the two front fighters stand in the 3D arena behind.
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	middle.add_child(gap)
+	var duel: Array = []
+	if b.active_champion().is_alive():
+		duel.append([b.active_champion().id, 0.55, 0.6, 55.0])
+	if b.active_enemy().is_alive():
+		duel.append([b.active_enemy().id, 0.655, 0.6, -55.0])
+	_stage.set_fighters(duel)
 	var log_box := _panel(Color(0.08, 0.08, 0.1))
-	log_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	log_box.custom_minimum_size = Vector2(320, 0)
 	var log_label := _para(_battle_log(b), 13, Color(0.85, 0.85, 0.85))
 	log_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	log_box.add_child(log_label)
