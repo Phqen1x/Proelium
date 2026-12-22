@@ -1,0 +1,12 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+export/
+export_presets.cfg
+
+# Editors
+*.swp
+*~
+.vscode/
+.DS_Store
