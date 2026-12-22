@@ -1,0 +1,28 @@
+{
+  "_note": "Act 1 enemies and encounter tables. Same stat fields as champions.json. skill.category: 1 Heal, 2 Attack Boost, 3 Defense Boost, 4 Stun, 5 Poison (snowgap's skill categories and default values). pool_hp_multiplier shortens regular fights: snowgap's HP formula (100 + Health) was tuned for one-on-one duels, so roguelike fights scale enemy HP down by pool. Bosses also get the Legend Boss multipliers.",
+  "enemies": [
+    {"id": "raider", "name": "Pit Raider", "rarity": 0, "attack": 45, "defense": 20, "health": 35, "speed": 3, "attack_type": 0},
+    {"id": "slinger", "name": "Slinger", "rarity": 0, "attack": 40, "defense": 15, "health": 30, "speed": 4, "attack_type": 2,
+     "skill": {"category": 5, "level": 1, "title": "Toxic Barb"}},
+    {"id": "cutthroat", "name": "Cutthroat", "rarity": 0, "attack": 50, "defense": 20, "health": 30, "speed": 5, "attack_type": 1},
+    {"id": "thug", "name": "Thug", "rarity": 0, "attack": 40, "defense": 30, "health": 30, "speed": 2, "attack_type": 3,
+     "skill": {"category": 4, "level": 1, "title": "Concussive Blow"}},
+    {"id": "shieldbearer", "name": "Shieldbearer", "rarity": 1, "attack": 40, "defense": 70, "health": 40, "speed": 1, "attack_type": 0,
+     "skill": {"category": 3, "level": 1, "value": 10, "title": "Shield Wall"}},
+    {"id": "hexer", "name": "Hexer", "rarity": 1, "attack": 60, "defense": 30, "health": 60, "speed": 3, "attack_type": 2,
+     "skill": {"category": 1, "level": 1, "title": "Healing Light"}},
+    {"id": "pit_champion", "name": "Pit Champion", "rarity": 2, "attack": 100, "defense": 50, "health": 50, "speed": 3, "attack_type": 0,
+     "skill": {"category": 2, "level": 1, "value": 10, "title": "Power Strike"}},
+    {"id": "twin_blades", "name": "Twin Blades", "rarity": 2, "attack": 80, "defense": 40, "health": 80, "speed": 5, "attack_type": 1,
+     "skill": {"category": 5, "level": 2, "title": "Venom Edge"}},
+    {"id": "warlord", "name": "Arena Warlord", "rarity": 3, "attack": 100, "defense": 60, "health": 90, "speed": 3, "attack_type": 2, "weapon_property": 2,
+     "skill": {"category": 4, "level": 1, "title": "Crushing Net"}}
+  ],
+  "pool_hp_multiplier": {"fight_easy": 0.5, "fight": 0.55, "elite": 0.8, "boss": 1.0},
+  "encounters": {
+    "fight_easy": [["raider"], ["cutthroat"], ["slinger"], ["thug"]],
+    "fight": [["raider", "slinger"], ["thug", "cutthroat"], ["shieldbearer", "slinger"], ["hexer", "raider"], ["cutthroat", "thug", "raider"]],
+    "elite": [["pit_champion"], ["twin_blades"], ["shieldbearer", "pit_champion"]],
+    "boss": [["warlord"]]
+  }
+}

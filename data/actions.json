@@ -1,0 +1,26 @@
+{
+  "_note": "Action cards. rarity sets how often a card shows up as a reward. effects run in order. kinds: strike {bonus, hits}, block {amount}, heal {level}, stun {turns}, poison {level}, attack_bonus {amount}, swap, disarm, draw {count}. Values follow snowgap: Power Strike 10, Shield Wall 10 (Guard 6 matches the Uncommon defense boost range), skill level multipliers 1.0/1.35/1.75, boost card ranges.",
+  "starter_deck": ["strike", "strike", "strike", "strike", "guard", "guard", "guard", "mend", "tag_out", "rally"],
+  "cards": [
+    {"id": "strike", "name": "Strike", "cost": 1, "rarity": 0, "text": "Your front champion attacks.", "effects": [{"kind": "strike", "bonus": 0}]},
+    {"id": "guard", "name": "Guard", "cost": 1, "rarity": 0, "text": "Block 6 from each hit until the enemy's next action.", "effects": [{"kind": "block", "amount": 6}]},
+    {"id": "mend", "name": "Mend", "cost": 1, "rarity": 0, "text": "Heal your front champion (Heal level 1: 115% of the hit this enemy usually deals).", "effects": [{"kind": "heal", "level": 1}]},
+    {"id": "tag_out", "name": "Tag Out", "cost": 0, "rarity": 0, "text": "Swap a benched champion to the front.", "effects": [{"kind": "swap"}]},
+    {"id": "rally", "name": "Rally", "cost": 1, "rarity": 0, "text": "+4 damage on your next hit.", "effects": [{"kind": "attack_bonus", "amount": 4}]},
+    {"id": "quick_jab", "name": "Quick Jab", "cost": 0, "rarity": 0, "text": "A weak attack (-4 damage) that costs nothing.", "effects": [{"kind": "strike", "bonus": -4}]},
+    {"id": "sweeping_blow", "name": "Sweeping Blow", "cost": 1, "rarity": 0, "text": "Attack with +4 damage.", "effects": [{"kind": "strike", "bonus": 4}]},
+    {"id": "toxic_barb", "name": "Toxic Barb", "cost": 1, "rarity": 0, "text": "Poison level 1: 2 to 5 damage for 3 rounds.", "effects": [{"kind": "poison", "level": 1}]},
+    {"id": "disarm", "name": "Disarm", "cost": 1, "rarity": 0, "text": "33% chance: the enemy fights Hand-to-Hand with no weapon trait for 3 rounds.", "effects": [{"kind": "disarm"}]},
+    {"id": "power_strike", "name": "Power Strike", "cost": 2, "rarity": 1, "text": "Attack with +10 damage.", "effects": [{"kind": "strike", "bonus": 10}]},
+    {"id": "shield_wall", "name": "Shield Wall", "cost": 2, "rarity": 1, "text": "Block 10 from each hit until the enemy's next action.", "effects": [{"kind": "block", "amount": 10}]},
+    {"id": "concussive_blow", "name": "Concussive Blow", "cost": 2, "rarity": 1, "text": "Attack, then stun: the enemy skips its next action.", "effects": [{"kind": "strike", "bonus": 0}, {"kind": "stun", "turns": 1}]},
+    {"id": "venom_coat", "name": "Venom Coat", "cost": 1, "rarity": 1, "text": "Poison level 2: 4 to 9 damage for 3 rounds.", "effects": [{"kind": "poison", "level": 2}]},
+    {"id": "healing_light", "name": "Healing Light", "cost": 1, "rarity": 1, "text": "Heal level 2: 150% of the hit this enemy usually deals.", "effects": [{"kind": "heal", "level": 2}]},
+    {"id": "second_line", "name": "Second Line", "cost": 1, "rarity": 1, "text": "Swap a benched champion to the front, then Block 4.", "effects": [{"kind": "swap"}, {"kind": "block", "amount": 4}]},
+    {"id": "focus", "name": "Focus", "cost": 0, "rarity": 1, "text": "Draw 2 cards.", "effects": [{"kind": "draw", "count": 2}]},
+    {"id": "flurry", "name": "Flurry", "cost": 2, "rarity": 2, "text": "Attack twice.", "effects": [{"kind": "strike", "bonus": 0, "hits": 2}]},
+    {"id": "war_cry", "name": "War Cry", "cost": 1, "rarity": 2, "text": "+9 damage on your next hit.", "effects": [{"kind": "attack_bonus", "amount": 9}]},
+    {"id": "deathcap", "name": "Deathcap", "cost": 1, "rarity": 2, "text": "Poison level 3: 6 to 10 damage for 4 rounds.", "effects": [{"kind": "poison", "level": 3}]},
+    {"id": "second_wind", "name": "Second Wind", "cost": 2, "rarity": 2, "text": "Heal level 3: 200% of the hit this enemy usually deals.", "effects": [{"kind": "heal", "level": 3}]}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_note": "Arena hazards, from snowgap's environmental effects. round_damage hits both active fighters at the start of each round and grows by round_damage_escalation every round. type_damage_multiplier keys are attack types (0-3). speed bonuses are added to the speed roll.",
+  "arenas": [
+    {"id": "ember_ring", "name": "Ember Ring", "text": "Embers burn both front fighters each round, a little more every round.", "round_damage": 2, "round_damage_escalation": 1},
+    {"id": "high_ground", "name": "High Ground", "text": "Long Range hits deal 20% more damage.", "type_damage_multiplier": {"2": 1.2}},
+    {"id": "deep_sand", "name": "Deep Sand", "text": "Everyone is slower; enemies are used to it.", "speed_bonus_player": -2, "speed_bonus_enemy": 0},
+    {"id": "crucible", "name": "The Crucible", "text": "Boss arena. Fire rises every round: 3 damage to both front fighters, +1 each round.", "round_damage": 3, "round_damage_escalation": 1, "boss_only": true}
+  ]
+}

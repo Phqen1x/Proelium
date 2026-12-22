@@ -1,0 +1,20 @@
+{
+  "_note": "Placeholder champions for the first-act prototype. Names, flavor text and art are stand-ins until the new world is settled. rarity: 0 Common, 1 Uncommon, 2 Rare, 3 Legendary, 4 Illustrious. attack_type: 0 Force Melee, 1 Dexterous Melee, 2 Long Range, 3 Hand-to-Hand. weapon_property: 0 none, 1 Dual Wield, 2 Ensnaring, 3 Maim. art: file name under res://art/cards/, empty for a placeholder.",
+  "leaders": ["vanguard", "skirmisher", "marksman"],
+  "starters": ["brawler", "warden", "duelist"],
+  "recruits": ["pathfinder", "bulwark", "bladedancer", "reaver", "twinfang", "snarecaster"],
+  "champions": [
+    {"id": "vanguard", "name": "Vanguard", "rarity": 0, "attack": 45, "defense": 25, "health": 30, "speed": 2, "attack_type": 0, "weapon_property": 0, "art": "", "flavor": "Holds the front line and hits hard."},
+    {"id": "skirmisher", "name": "Skirmisher", "rarity": 0, "attack": 40, "defense": 20, "health": 40, "speed": 4, "attack_type": 1, "weapon_property": 0, "art": "", "flavor": "Quick on their feet, usually strikes first."},
+    {"id": "marksman", "name": "Marksman", "rarity": 0, "attack": 50, "defense": 15, "health": 35, "speed": 3, "attack_type": 2, "weapon_property": 0, "art": "", "flavor": "Fragile, but every shot lands."},
+    {"id": "brawler", "name": "Brawler", "rarity": 1, "attack": 50, "defense": 40, "health": 60, "speed": 3, "attack_type": 3, "weapon_property": 0, "art": "", "flavor": "Fights bare-handed. Weak to every weapon, sturdy enough to survive it."},
+    {"id": "warden", "name": "Warden", "rarity": 1, "attack": 35, "defense": 60, "health": 55, "speed": 1, "attack_type": 0, "weapon_property": 0, "art": "", "flavor": "Slow and almost impossible to knock down."},
+    {"id": "duelist", "name": "Duelist", "rarity": 1, "attack": 70, "defense": 30, "health": 50, "speed": 4, "attack_type": 1, "weapon_property": 0, "art": "", "flavor": "All edge, little armor."},
+    {"id": "pathfinder", "name": "Pathfinder", "rarity": 2, "attack": 90, "defense": 40, "health": 70, "speed": 4, "attack_type": 2, "weapon_property": 0, "art": "", "flavor": "A ranged scout who keeps the party moving."},
+    {"id": "bulwark", "name": "Bulwark", "rarity": 2, "attack": 60, "defense": 80, "health": 60, "speed": 1, "attack_type": 0, "weapon_property": 0, "art": "", "flavor": "A wall with a hammer."},
+    {"id": "bladedancer", "name": "Bladedancer", "rarity": 2, "attack": 100, "defense": 30, "health": 70, "speed": 5, "attack_type": 1, "weapon_property": 0, "art": "", "flavor": "Fastest blade in the pit."},
+    {"id": "reaver", "name": "Reaver", "rarity": 3, "attack": 120, "defense": 50, "health": 80, "speed": 3, "attack_type": 0, "weapon_property": 3, "art": "", "flavor": "Wounds that keep bleeding long after the swing."},
+    {"id": "twinfang", "name": "Twinfang", "rarity": 3, "attack": 110, "defense": 50, "health": 90, "speed": 5, "attack_type": 1, "weapon_property": 1, "art": "", "flavor": "Two blades, sometimes two hits."},
+    {"id": "snarecaster", "name": "Snarecaster", "rarity": 3, "attack": 100, "defense": 60, "health": 90, "speed": 3, "attack_type": 2, "weapon_property": 2, "art": "", "flavor": "Nets and bolas. Trapped foes lose their turn."}
+  ]
+}
