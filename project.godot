@@ -1,0 +1,24 @@
+; Engine configuration file.
+; Edit it from the Godot editor (Project > Project Settings) when you can.
+
+config_version=5
+
+[application]
+
+config/name="Proelium: A Roguelike Card Game"
+config/description="Lead a party of three champions through arena fights, playing action cards from a deck you build as you go."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

@@ -1,0 +1,19 @@
+# Art credits and licences
+
+Every image the game ships, or shows on the Steam page and in trailers, needs
+clear permission for commercial use: one you made, one bought with a commercial
+licence, or one in the public domain. Record each one here before it goes in.
+
+Right now every card shows a coloured box marked PLACEHOLDER ART. No images are
+in the game yet.
+
+## How to add a card image
+
+1. Save it as `art/cards/<id>.png`, where `<id>` is the champion or card id from
+   `data/champions.json` or `data/actions.json` (for example `marksman.png` or
+   `power_strike.png`).
+2. Open the project in Godot once so it imports the image.
+3. Add a row below.
+
+| File | Used for | Source (link or "made by me") | Licence | Commercial use OK? | Date added |
+|------|----------|-------------------------------|---------|--------------------|------------|
