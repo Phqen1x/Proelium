@@ -21,16 +21,16 @@ func _initialize() -> void:
 		runs = int(args[0])
 	var data = GameData.new()
 	data.load_all()
-	var reached := {1: 0, 2: 0}
-	var cleared := {1: 0, 2: 0}
+	var reached := {1: 0, 2: 0, 3: 0}
+	var cleared := {1: 0, 2: 0, 3: 0}
 	var rounds := {}   ## "act kind" -> [fights, rounds]
-	var boss_tries := {1: 0, 2: 0}
+	var boss_tries := {1: 0, 2: 0, 3: 0}
 	for r in runs:
 		var run = RunState.new()
 		run.start(data, data.leaders[r % data.leaders.size()], 5000 + r)
 		reached[1] += 1
 		var guard := 0
-		while not run.won and not run.lost and guard < 400:
+		while not run.won and not run.lost and guard < 600:
 			guard += 1
 			if run.act_cleared:
 				cleared[run.act] += 1
@@ -78,7 +78,7 @@ func _initialize() -> void:
 		if run.won:
 			cleared[run.act] += 1
 	print("runs: %d" % runs)
-	for act in [1, 2]:
+	for act in [1, 2, 3]:
 		print("act %d: reached %d, cleared %d (%.0f%% of runs that reached it), boss fights %d" % [
 			act, reached[act], cleared[act], 100.0 * cleared[act] / maxf(1, reached[act]), boss_tries[act]])
 	var keys: Array = rounds.keys()

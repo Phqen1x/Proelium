@@ -4,19 +4,20 @@ extends Control
 ## battle, reward, rest, recruit, shop, arena event, the break between acts,
 ## and the end of the run.
 ##
-## Art: every champion and card shows a coloured placeholder box marked
-## "PLACEHOLDER ART". Drop an image at res://art/cards/<id>.png (and record its
-## licence in art/CREDITS.md) and it shows instead.
+## Art: res://art/cards/<id>.png is shown for a champion, enemy, card or event
+## (rendered by tools/blender/). A missing image shows a box marked
+## "PLACEHOLDER ART". Behind the UI, ArenaStage draws the arena in 3D.
 
 const Rules = preload("res://scripts/combat/rules.gd")
 const Battle = preload("res://scripts/combat/battle.gd")
 const GameData = preload("res://scripts/run/game_data.gd")
 const RunState = preload("res://scripts/run/run_state.gd")
 const MapView = preload("res://scripts/ui/map_view.gd")
+const ArenaStage = preload("res://scripts/ui/arena_stage.gd")
+const UiTheme = preload("res://scripts/ui/ui_theme.gd")
 
 const ART_DIR := "res://art/cards/"
-const BG_COLOR := Color(0.11, 0.11, 0.14)
-const PANEL_COLOR := Color(0.18, 0.18, 0.23)
+const PANEL_COLOR := Color(0.14, 0.12, 0.14, 0.9)
 const ACTIVE_COLOR := Color(0.95, 0.8, 0.3)
 const TYPE_COLORS := [
 	Color(0.6, 0.25, 0.2),   # Force Melee
@@ -39,6 +40,7 @@ const EFFECT_COLORS := {
 var data = null
 var run = null
 var _screen: Control = null
+var _stage = null              ## ArenaStage, the 3D backdrop
 var _pending_swap_card := -1   ## Hand slot of a swap card waiting for a target
 var _log_seen := 0
 var _log_lines: Array = []
@@ -47,10 +49,9 @@ var _log_lines: Array = []
 func _ready() -> void:
 	data = GameData.new()
 	data.load_all()
-	var bg := ColorRect.new()
-	bg.color = BG_COLOR
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
+	theme = UiTheme.build()
+	_stage = ArenaStage.new()
+	add_child(_stage)
 	show_title()
 
 
@@ -58,7 +59,8 @@ func _ready() -> void:
 # Building blocks
 # ---------------------------------------------------------------------------
 
-func _new_screen() -> VBoxContainer:
+func _new_screen(place: String = "courtyard") -> VBoxContainer:
+	_stage.show_place(place)
 	if _screen != null:
 		_screen.queue_free()
 	var margin := MarginContainer.new()
@@ -196,7 +198,7 @@ func _card_panel(card_id: String, button_text: String, on_press: Callable, enabl
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(name_label)
 	box.add_child(head)
-	box.add_child(_art(card_id, EFFECT_COLORS.get(kind, Color.DIM_GRAY), Vector2(130, 36)))
+	box.add_child(_art(card_id, EFFECT_COLORS.get(kind, Color.DIM_GRAY), Vector2(130, 50)))
 	var text := _para(d.get("text", ""), 12, Color(0.9, 0.9, 0.9))
 	text.custom_minimum_size = Vector2(130, 48)
 	box.add_child(text)
@@ -230,13 +232,17 @@ func show_title() -> void:
 	var sub := _label("A Roguelike Card Game", 26)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(sub)
-	var note := _label("Prototype: Acts 1 and 2, placeholder art, working names.", 14, Color(0.7, 0.7, 0.7))
+	var note := _label("Three-act prototype. Working names.", 14, Color(0.7, 0.7, 0.7))
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(note)
 	var buttons := VBoxContainer.new()
 	buttons.add_child(_button("Start a run", show_leader_pick, 24))
 	buttons.add_child(_button("Quit", func(): get_tree().quit(), 18))
 	box.add_child(_centered(buttons))
+	var line_up: Array = []
+	for n in data.leaders.size():
+		line_up.append([data.leaders[n], [0.18, 0.3, 0.76][n % 3], 0.86, [25.0, 10.0, -25.0][n % 3]])
+	_stage.set_fighters(line_up)
 
 
 func show_leader_pick() -> void:
@@ -291,14 +297,16 @@ func show_map() -> void:
 	view.show_map(run.act_map, run.reachable_node_ids(), run.visited, run.current_node_id)
 	view.node_chosen.connect(_on_node_chosen)
 
+	var side_panel := _panel()
+	side_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var side := VBoxContainer.new()
-	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side_panel.add_child(side)
 	side.add_child(_label("Your party", 20))
 	for c in run.party:
 		side.add_child(_para("%s  ·  HP %d/%d%s" % [c.display_name, c.hp, c.max_hp(), ("  ·  Prestige %d" % c.prestige) if c.prestige > 0 else ""], 15))
 	side.add_child(_label("Deck", 20))
 	side.add_child(_para(_deck_summary(), 14, Color(0.8, 0.8, 0.8)))
-	body.add_child(side)
+	body.add_child(side_panel)
 
 
 func _deck_summary() -> String:
@@ -336,7 +344,7 @@ func _on_node_chosen(node_id: int) -> void:
 
 func show_battle() -> void:
 	var b = run.battle
-	var box := _new_screen()
+	var box := _new_screen(str(b.arena.get("id", "courtyard")))
 
 	# Enemies
 	var top := HBoxContainer.new()
@@ -353,7 +361,7 @@ func show_battle() -> void:
 	for i in b.enemies.size():
 		var e = b.enemies[i]
 		if e.is_alive() or i == b.enemy_index:
-			top.add_child(_fighter_panel(e, i == b.enemy_index and e.is_alive(), "", Callable(), 190, 36))
+			top.add_child(_fighter_panel(e, i == b.enemy_index and e.is_alive(), "", Callable(), 190, 56))
 	box.add_child(top)
 
 	# Party and log
@@ -364,9 +372,19 @@ func show_battle() -> void:
 	for i in b.party.size():
 		var c = b.party[i]
 		var label := "Swap in" if i in targets else ""
-		middle.add_child(_fighter_panel(c, i == b.active_index, label, _on_swap_target.bind(i), 190, 36))
+		middle.add_child(_fighter_panel(c, i == b.active_index, label, _on_swap_target.bind(i), 190, 56))
+	# A gap where the two front fighters stand in the 3D arena behind.
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	middle.add_child(gap)
+	var duel: Array = []
+	if b.active_champion().is_alive():
+		duel.append([b.active_champion().id, 0.55, 0.6, 55.0])
+	if b.active_enemy().is_alive():
+		duel.append([b.active_enemy().id, 0.655, 0.6, -55.0])
+	_stage.set_fighters(duel)
 	var log_box := _panel(Color(0.08, 0.08, 0.1))
-	log_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	log_box.custom_minimum_size = Vector2(320, 0)
 	var log_label := _para(_battle_log(b), 13, Color(0.85, 0.85, 0.85))
 	log_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	log_box.add_child(log_label)
@@ -450,7 +468,7 @@ func _after_battle() -> void:
 # ---------------------------------------------------------------------------
 
 func show_card_reward(kind: String) -> void:
-	var box := _new_screen()
+	var box := _new_screen("reward")
 	box.add_child(_label("Victory! Add a card to your deck", 30, ACTIVE_COLOR))
 	box.add_child(_para("+%d gold (you have %d)." % [run.last_gold_reward, run.gold], 16, Color(1, 0.85, 0.4)))
 	var row := HBoxContainer.new()
@@ -477,7 +495,7 @@ func _after_reward(kind: String) -> void:
 
 
 func show_prestige(message: String, then: Callable) -> void:
-	var box := _new_screen()
+	var box := _new_screen("prestige")
 	box.add_child(_label("Train a champion", 30, ACTIVE_COLOR))
 	box.add_child(_para(message, 16))
 	box.add_child(_party_row("Train", func(i): _train_and_continue(i, then), run.prestige_options()))
@@ -499,7 +517,7 @@ func _show_rest_training() -> void:
 
 
 func show_rest() -> void:
-	var box := _new_screen()
+	var box := _new_screen("rest")
 	box.add_child(_label("A quiet corner of the arena", 30, ACTIVE_COLOR))
 	box.add_child(_para("Rest to heal every champion 30% of their max HP (knocked out champions get back up), or train one champion instead.", 16))
 	box.add_child(_party_row())
@@ -513,7 +531,7 @@ func show_rest() -> void:
 
 
 func show_recruit() -> void:
-	var box := _new_screen()
+	var box := _new_screen("recruit")
 	box.add_child(_label("A champion offers to join you", 30, ACTIVE_COLOR))
 	box.add_child(_para("Pick one, then choose who leaves your party. Recruits arrive at full HP.", 16))
 	var row := HBoxContainer.new()
@@ -549,7 +567,8 @@ func _replace_with(party_pos: int, champion_id: String) -> void:
 # ---------------------------------------------------------------------------
 
 func show_shop() -> void:
-	var box := _new_screen()
+	var box := _new_screen("shop")
+	box.add_theme_constant_override("separation", 6)
 	var head := HBoxContainer.new()
 	var title := _label("The armourer's stall", 30, ACTIVE_COLOR)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -626,14 +645,14 @@ func show_card_picker(title: String, button_text: String, on_pick: Callable, on_
 # ---------------------------------------------------------------------------
 
 func show_event() -> void:
-	var box := _new_screen()
+	var box := _new_screen("event_" + str(run.event.get("id", "")))
 	var head := HBoxContainer.new()
 	var title := _label(run.event.get("name", "Something happens"), 30, ACTIVE_COLOR)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	head.add_child(_label("Gold: %d" % run.gold, 22, Color(1, 0.85, 0.4)))
 	box.add_child(head)
-	box.add_child(_art("event_" + str(run.event.get("id", "")), Color(0.35, 0.3, 0.45), Vector2(0, 90)))
+	box.add_child(_art("event_" + str(run.event.get("id", "")), Color(0.35, 0.3, 0.45), Vector2(0, 170)))
 	box.add_child(_para(run.event.get("text", ""), 18))
 	var options := VBoxContainer.new()
 	options.add_theme_constant_override("separation", 8)
@@ -696,12 +715,12 @@ func show_event_result(lines: Array) -> void:
 # ---------------------------------------------------------------------------
 
 func show_act_cleared() -> void:
-	var box := _new_screen()
+	var box := _new_screen("victory")
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	var title := _label("Act %d cleared!" % run.act, 44, ACTIVE_COLOR)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
-	var text := _para("The crowd carries you out of the arena. Before Act %d, every champion heals %d%% of max HP. Act %d has tougher enemies, arena events and a shop. Gold: %d." % [
+	var text := _para("The crowd carries you out of the arena. Before Act %d, every champion heals %d%% of max HP. Act %d has tougher enemies. Gold: %d." % [
 		run.act + 1, int(RunState.ACT_HEAL_SHARE * 100), run.act + 1, run.gold], 18)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(text)
@@ -719,7 +738,7 @@ func _start_next_act() -> void:
 # ---------------------------------------------------------------------------
 
 func show_run_end() -> void:
-	var box := _new_screen()
+	var box := _new_screen("victory" if run.won else "deep_sand")
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	var title := _label("Act %d cleared! You win this prototype." % run.act if run.won else "Your run ends here, in Act %d." % run.act, 40, ACTIVE_COLOR if run.won else Color(1, 0.45, 0.45))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -3,7 +3,7 @@ extends RefCounted
 
 const DATA_DIR := "res://data/"
 ## The last act in the prototype. Beating its boss wins the run.
-const FINAL_ACT := 2
+const FINAL_ACT := 3
 ## Cards every run starts with; rewards and shops don't offer them.
 const STARTER_BASICS := ["strike", "guard", "mend", "tag_out", "rally"]
 

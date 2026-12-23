@@ -5,8 +5,9 @@ play action cards from a deck you build as you go. The battle rules come from
 snowgap's battle system (rarity stat budgets, damage bands, the attack-type
 triangle, speed rolls, crits, skills, weapon traits), rebuilt in Godot.
 
-**Status: two-act prototype.** Two acts of about 15 map stops each, each ending
-in a boss. Act 2 adds gold, a shop and arena events. All art is placeholder, and
+**Status: three-act prototype.** Three acts of about 15 map stops each, each
+ending in a boss. Acts 2 and 3 add arena events and a shop. Arenas, champions, enemies and card art are 3D models built for
+this project, and
 champion, enemy, card and event names are working names until the game's world
 is settled.
 
@@ -50,7 +51,7 @@ In the editor, press F5 to play.
 ```sh
 godot --headless --path . --import             # first time only, builds the .godot/ cache
 godot --headless --path . -s tests/run_tests.gd    # rules, battle, map and data tests
-godot --headless --path . -s tests/ui_smoke.gd     # a bot plays 12 runs through the real screens, both acts
+godot --headless --path . -s tests/ui_smoke.gd     # a bot plays 12 runs through the real screens, all acts
 godot --headless --path . -s tests/balance_sim.gd -- 300   # 300 runs with no UI; prints clear rates and fight lengths
 ```
 
@@ -62,8 +63,8 @@ snowgap's `tests/test_battle_rules.py`.
 1. **Pick a leader** from three Common champions. Two Uncommon champions join at
    random. You start with a 10-card deck.
 2. **The map.** Choose a path up through fights, elites, rest spots and recruit
-   nodes to the boss. Every act has at least one elite. Act 2 also has arena
-   events and at least one shop.
+   nodes to the boss. Every act has at least one elite. Acts 2 and 3 also
+   have arena events and at least one shop.
 3. **Fights.** Each round:
    - Poison, bleed and the arena hazard hit both front fighters.
    - The enemy shows its intent (attack, or a named skill).
@@ -76,14 +77,15 @@ snowgap's `tests/test_battle_rules.py`.
    a lost speed roll still protects you next round. Swap cards change who is at
    the front, which changes the type matchup.
 4. **Rewards.** Win a fight: take one of three cards, and gold (12 to 20 a
-   fight, 30 to 40 an elite, 60 to 75 a boss; a quarter more in Act 2). Win an
+   fight, 30 to 40 an elite, 60 to 75 a boss; a quarter more in Act 2, half more in Act 3). Win an
    elite: also train a champion (Prestige +1, stats x1.1). Rest: heal everyone
    30% or train one champion. Recruit: swap a party member for a stronger
    champion.
 5. **Boss.** Each act's boss uses snowgap's Legend Boss multipliers (HP x2,
    Attack and Defense x1.5) in a hazard arena: Act 1's fire grows by 1 a round,
-   Act 2's crowd by 2. Beat Act 1's boss to take a boss card reward, heal
-   everyone 50% and go on to Act 2. Beat Act 2's boss to win the prototype.
+   Act 2's crowd and Act 3's
+   floor by 2. Beat the Act 1 or 2 boss to take a boss card reward, heal
+   everyone 50% and go on. Beat Act 3's boss to win.
    Lose every champion and the run ends.
 
 ### What's new in Act 2
@@ -103,6 +105,15 @@ snowgap's `tests/test_battle_rules.py`.
 - **New recruits.** Act 2's recruit stops offer Legendary and Illustrious
   champions: Ironheart, Stormbow, Ashen Paragon and Titan, plus Act 1's
   Legendaries.
+
+### What's new in Act 3
+
+- **Enemies.** Legendary regulars, Illustrious elites (Colossus, Heir of Blades,
+  Pit Oracle), and The Sovereign in the Hall of Crowns.
+- **Arenas and events.** Blood Moon Court (elite arena), and two new events: The
+  Royal Box and The Old Champion. Act 2's events also appear.
+- **Cards and recruits.** Kingslayer, Last Stand and Royal Remedy (Legendary),
+  and two Illustrious recruits, Oathkeeper and Nightfletch.
 
 Champions knocked out in a fight you win get back up with 10% HP.
 
@@ -125,6 +136,8 @@ data/enemies.json             enemies; per act, encounter tables and HP scaling 
 data/actions.json             action cards and the starter deck
 data/arenas.json              arena hazards and which acts use them
 data/events.json              arena events and their options
+assets/models/                .glb fighters, arenas, weapons and props, with report.json
+tools/blender/                scripts that build the models and card art
 art/CREDITS.md                where each image came from and its licence
 tests/                        test runner and tests
 ```
@@ -132,6 +145,28 @@ tests/                        test runner and tests
 Gameplay lives in `scripts/combat` and `scripts/run` with no UI code, so it can
 be tested headless. Every random roll goes through a seeded
 `RandomNumberGenerator`; the same seed replays the same run.
+
+## 3D assets
+
+`CLAUDE.md` sets the rules. The models are generated from code:
+
+```sh
+pip install bpy                              # Blender 5.x as a Python module
+python tools/blender/build_assets.py         # assets/models/**/*.glb
+python tools/blender/render_art.py           # art/cards/*.png
+godot --headless --path . --import
+```
+
+Champions and enemies need the CC0 Human Base Meshes bundle, unzipped from
+<https://download.blender.org/demo/asset-bundles/human-base-meshes/>:
+
+```sh
+python tools/blender/build_fighters.py --base path/to/human_base_meshes_bundle.blend
+```
+
+`assets/models/report.json` lists each model's triangle count, material count
+and path. The arenas are scenery with no collision, since nothing in the game
+moves through them.
 
 ## Adding content
 
@@ -168,8 +203,8 @@ Changed for the roguelike:
 - Regular enemies have their HP scaled down by encounter pool
   (`pool_hp_multiplier` in `data/enemies.json`), because snowgap's HP formula
   (100 + Health) was tuned for one-on-one duels. Act 1 bosses keep full HP.
-  Act 2 scales less (regular fights 0.6 to 0.7, elites 1.0) and its boss gets
-  1.2x on top of the Legend Boss HP, because parties are much stronger by then.
+  Later acts scale less, or scale up (Act 3 elites get 1.2x and its boss 1.65x),
+  because parties are much stronger by then.
 - Guard blocks 6 per hit (snowgap's Uncommon defense boost range); Shield Wall
   keeps snowgap's 10.
 - Poison and bleed tick only on the front fighter, so swapping out is a way to
@@ -177,14 +212,13 @@ Changed for the roguelike:
 
 ## Balance so far
 
-`tests/balance_sim.gd` plays 300 runs with a simple bot that plays the first
-card it can afford. On this branch it clears Act 1 in about 83% of runs (the
-same as before Act 2 was added) and Act 2 in about 61% of the runs that reach
-it, so it wins about half of all runs. Regular fights last about 6 rounds in
-both acts, elites about 7, and bosses 10 to 13. Real playtests should decide
-how hard each act ought to be.
+`tests/balance_sim.gd` plays whole runs with a simple bot that plays the first
+card it can afford. Over 600 runs it clears Act 1 in 82%, Act 2 in 60% of the
+runs that reach it, and Act 3 in 56% of the runs that reach it, so it wins about
+a quarter of all runs. Real playtests should decide how hard each act ought to
+be.
 
 ## Not in this prototype yet
 
-Act 3, relics, unlocks between runs, the story campaign, save and load, sound,
+Relics, unlocks between runs, the story campaign, save and load, sound,
 real art, Steam features, and balance work beyond a first pass.
