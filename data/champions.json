@@ -1,8 +1,8 @@
 {
-  "_note": "Placeholder champions for the first-act prototype. Names, flavor text and art are stand-ins until the new world is settled. rarity: 0 Common, 1 Uncommon, 2 Rare, 3 Legendary, 4 Illustrious. attack_type: 0 Force Melee, 1 Dexterous Melee, 2 Long Range, 3 Hand-to-Hand. weapon_property: 0 none, 1 Dual Wield, 2 Ensnaring, 3 Maim. art: file name under res://art/cards/, empty for a placeholder.",
+  "_note": "Placeholder champions for the prototype. Names, flavor text and art are stand-ins until the new world is settled. rarity: 0 Common, 1 Uncommon, 2 Rare, 3 Legendary, 4 Illustrious. attack_type: 0 Force Melee, 1 Dexterous Melee, 2 Long Range, 3 Hand-to-Hand. weapon_property: 0 none, 1 Dual Wield, 2 Ensnaring, 3 Maim. art: file name under res://art/cards/, empty for a placeholder. recruits lists, per act, who can turn up at a recruit stop.",
   "leaders": ["vanguard", "skirmisher", "marksman"],
   "starters": ["brawler", "warden", "duelist"],
-  "recruits": ["pathfinder", "bulwark", "bladedancer", "reaver", "twinfang", "snarecaster"],
+  "recruits": {"1": ["pathfinder", "bulwark", "bladedancer", "reaver", "twinfang", "snarecaster"], "2": ["reaver", "twinfang", "snarecaster", "ironheart", "stormbow", "ashen_paragon", "titan"]},
   "champions": [
     {"id": "vanguard", "name": "Vanguard", "rarity": 0, "attack": 45, "defense": 25, "health": 30, "speed": 2, "attack_type": 0, "weapon_property": 0, "art": "", "flavor": "Holds the front line and hits hard."},
     {"id": "skirmisher", "name": "Skirmisher", "rarity": 0, "attack": 40, "defense": 20, "health": 40, "speed": 4, "attack_type": 1, "weapon_property": 0, "art": "", "flavor": "Quick on their feet, usually strikes first."},
@@ -15,6 +15,10 @@
     {"id": "bladedancer", "name": "Bladedancer", "rarity": 2, "attack": 100, "defense": 30, "health": 70, "speed": 5, "attack_type": 1, "weapon_property": 0, "art": "", "flavor": "Fastest blade in the pit."},
     {"id": "reaver", "name": "Reaver", "rarity": 3, "attack": 120, "defense": 50, "health": 80, "speed": 3, "attack_type": 0, "weapon_property": 3, "art": "", "flavor": "Wounds that keep bleeding long after the swing."},
     {"id": "twinfang", "name": "Twinfang", "rarity": 3, "attack": 110, "defense": 50, "health": 90, "speed": 5, "attack_type": 1, "weapon_property": 1, "art": "", "flavor": "Two blades, sometimes two hits."},
-    {"id": "snarecaster", "name": "Snarecaster", "rarity": 3, "attack": 100, "defense": 60, "health": 90, "speed": 3, "attack_type": 2, "weapon_property": 2, "art": "", "flavor": "Nets and bolas. Trapped foes lose their turn."}
+    {"id": "snarecaster", "name": "Snarecaster", "rarity": 3, "attack": 100, "defense": 60, "health": 90, "speed": 3, "attack_type": 2, "weapon_property": 2, "art": "", "flavor": "Nets and bolas. Trapped foes lose their turn."},
+    {"id": "ironheart", "name": "Ironheart", "rarity": 3, "attack": 100, "defense": 80, "health": 70, "speed": 2, "attack_type": 0, "weapon_property": 0, "art": "", "flavor": "Takes the hit, then gives it back."},
+    {"id": "stormbow", "name": "Stormbow", "rarity": 3, "attack": 130, "defense": 40, "health": 80, "speed": 4, "attack_type": 2, "weapon_property": 0, "art": "", "flavor": "Looses arrows faster than most can draw."},
+    {"id": "ashen_paragon", "name": "Ashen Paragon", "rarity": 4, "attack": 140, "defense": 60, "health": 100, "speed": 4, "attack_type": 1, "weapon_property": 1, "art": "", "flavor": "A former champion of the pits, back for one more season."},
+    {"id": "titan", "name": "Titan", "rarity": 4, "attack": 130, "defense": 90, "health": 80, "speed": 2, "attack_type": 0, "weapon_property": 3, "art": "", "flavor": "Every swing leaves a wound."}
   ]
 }

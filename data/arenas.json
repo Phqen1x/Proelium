@@ -1,9 +1,12 @@
 {
-  "_note": "Arena hazards, from snowgap's environmental effects. round_damage hits both active fighters at the start of each round and grows by round_damage_escalation every round. type_damage_multiplier keys are attack types (0-3). speed bonuses are added to the speed roll.",
+  "_note": "Arena hazards, from snowgap's environmental effects. round_damage hits both active fighters at the start of each round and grows by round_damage_escalation every round. type_damage_multiplier keys are attack types (0-3). speed bonuses are added to the speed roll. acts lists the acts an arena can show up in. boss_only arenas are used for that act's boss.",
   "arenas": [
-    {"id": "ember_ring", "name": "Ember Ring", "text": "Embers burn both front fighters each round, a little more every round.", "round_damage": 2, "round_damage_escalation": 1},
-    {"id": "high_ground", "name": "High Ground", "text": "Long Range hits deal 20% more damage.", "type_damage_multiplier": {"2": 1.2}},
-    {"id": "deep_sand", "name": "Deep Sand", "text": "Everyone is slower; enemies are used to it.", "speed_bonus_player": -2, "speed_bonus_enemy": 0},
-    {"id": "crucible", "name": "The Crucible", "text": "Boss arena. Fire rises every round: 3 damage to both front fighters, +1 each round.", "round_damage": 3, "round_damage_escalation": 1, "boss_only": true}
+    {"id": "ember_ring", "name": "Ember Ring", "text": "Embers burn both front fighters each round, a little more every round.", "round_damage": 2, "round_damage_escalation": 1, "acts": [1, 2]},
+    {"id": "high_ground", "name": "High Ground", "text": "Long Range hits deal 20% more damage.", "type_damage_multiplier": {"2": 1.2}, "acts": [1, 2]},
+    {"id": "deep_sand", "name": "Deep Sand", "text": "Everyone is slower; enemies are used to it.", "speed_bonus_player": -2, "speed_bonus_enemy": 0, "acts": [1, 2]},
+    {"id": "crucible", "name": "The Crucible", "text": "Boss arena. Fire rises every round: 3 damage to both front fighters, +1 each round.", "round_damage": 3, "round_damage_escalation": 1, "boss_only": true, "acts": [1]},
+    {"id": "spike_pit", "name": "Spike Pit", "text": "Spikes jab both front fighters for 4 every round.", "round_damage": 4, "round_damage_escalation": 0, "acts": [2]},
+    {"id": "narrow_gate", "name": "Narrow Gate", "text": "Close quarters: Force Melee and Dexterous Melee hits deal 20% more damage.", "type_damage_multiplier": {"0": 1.2, "1": 1.2}, "acts": [2]},
+    {"id": "grand_stage", "name": "The Grand Stage", "text": "Boss arena. The crowd hurls whatever it holds: 2 damage to both front fighters, +2 each round.", "round_damage": 2, "round_damage_escalation": 2, "boss_only": true, "acts": [2]}
   ]
 }

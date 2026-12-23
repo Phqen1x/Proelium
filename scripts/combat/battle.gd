@@ -347,6 +347,21 @@ func _apply_effect(effect: Dictionary, swap_target: int) -> void:
 				say("The disarm attempt fails.")
 		"draw":
 			deck.draw(int(effect.get("count", 1)))
+		"bleed":
+			if e.is_alive():
+				e.bleed_turns = Rules.MAIM_BLEED_TURNS
+				e.bleed_min = Rules.MAIM_BLEED_MIN
+				e.bleed_max = Rules.MAIM_BLEED_MAX
+				say("%s bleeds for %d rounds." % [e.display_name, Rules.MAIM_BLEED_TURNS])
+		"cleanse":
+			c.poison_turns = 0
+			c.bleed_turns = 0
+			c.stunned_turns = 0
+			c.trapped = false
+			say("%s shakes off poison, bleeding and stuns." % c.display_name)
+		"energy":
+			energy += int(effect.get("amount", 1))
+			say("+%d energy." % int(effect.get("amount", 1)))
 		_:
 			push_warning("Unknown card effect: %s" % effect)
 

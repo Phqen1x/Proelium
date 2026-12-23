@@ -223,3 +223,51 @@ func test_a_fight_played_to_the_end_always_finishes() -> void:
 			if not played:
 				b.end_turn()
 		check(b.is_over(), "seed %d did not finish" % seed_value)
+
+
+func test_rending_cut_makes_the_enemy_bleed() -> void:
+	var foe = _fighter({"name": "Foe", "health": 300})
+	var b = _battle([_fighter()], [foe], ["rending_cut", "rending_cut", "rending_cut", "rending_cut", "rending_cut"])
+	check_eq(b.play_card(0), "")
+	check_eq(foe.bleed_turns, Rules.MAIM_BLEED_TURNS)
+	check_eq(foe.bleed_min, Rules.MAIM_BLEED_MIN)
+	check_eq(foe.bleed_max, Rules.MAIM_BLEED_MAX)
+
+
+func test_purge_cures_poison_bleed_and_stun() -> void:
+	var hero = _fighter({"health": 300})
+	var b = _battle([hero], [_fighter({"health": 300})], ["purge", "purge", "purge", "purge", "purge"])
+	hero.poison_turns = 3
+	hero.bleed_turns = 2
+	hero.stunned_turns = 1
+	hero.trapped = true
+	check_eq(b.play_card(0), "")
+	check_eq(hero.poison_turns, 0)
+	check_eq(hero.bleed_turns, 0)
+	check_eq(hero.stunned_turns, 0)
+	check(not hero.trapped)
+	check_eq(b.energy, Battle.ENERGY_PER_ROUND, "Purge costs nothing")
+
+
+func test_adrenaline_adds_energy_and_draws_a_card() -> void:
+	var b = _battle([_fighter()], [_fighter({"health": 300})], ["adrenaline", "strike", "strike", "strike", "strike", "strike", "strike"])
+	var pos := _hand_pos(b, "adrenaline")
+	if pos < 0:
+		# The shuffle left it in the draw pile; put it in hand for the test.
+		b.deck.hand[0] = "adrenaline"
+		pos = 0
+	var hand_before: int = b.deck.hand.size()
+	check_eq(b.play_card(pos), "")
+	check_eq(b.energy, Battle.ENERGY_PER_ROUND + 1)
+	check_eq(b.deck.hand.size(), hand_before, "played one, drew one")
+
+
+func test_whirlwind_hits_three_times() -> void:
+	var foe = _fighter({"name": "Foe", "health": 300, "defense": 0})
+	var b = _battle([_fighter()], [foe], ["whirlwind", "whirlwind", "whirlwind", "whirlwind", "whirlwind"])
+	check_eq(b.play_card(0), "")
+	var hits := 0
+	for line in b.messages:
+		if str(line).begins_with("Fighter hits Foe"):
+			hits += 1
+	check_eq(hits, 3)
